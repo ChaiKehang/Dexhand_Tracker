@@ -2,6 +2,9 @@
 
 以下命令在 AutoDL、Python 3.8、Isaac Gym Preview 4、RTX 4090 上验证。示例序列为左手单序列 `0f900@0`。
 
+需要把本项目移交给其他 Codex agent 撰写课程报告时，请先阅读
+[`CODEX_REPORT_HANDOFF.md`](CODEX_REPORT_HANDOFF.md)。
+
 ## 实验公平性规则
 
 Baseline 和所有改进方法必须使用相同训练预算：
@@ -440,12 +443,8 @@ artifacts/sharpa/baseline_v2/
 artifacts/sharpa/stage_b_b2/
 ```
 
-原始 `rollouts.hdf5` 单个约 1--1.8 GB，不提交 Git；需要时按本节命令
-重新生成。
+原始 `rollouts.hdf5` 单个约 1--1.8 GB，并未在当前仓库中
 
-## 6. 改进方法的训练要求
-
-所有 observation、action、reward、网络或训练课程改进，都必须复制第 4.2 节的训练预算，只改变待验证因素。每个方法使用新的实验名，从随机网络开始连续训练 100 epoch，不允许加载 baseline 或其他改进方法的 checkpoint。正式比较统一使用 epoch-100 final checkpoint 和固定起点 512-rollout 评测。
 
 ## 7. 输出位置
 

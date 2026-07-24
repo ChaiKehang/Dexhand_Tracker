@@ -2,6 +2,9 @@
 
 以下命令在 AutoDL、Python 3.8、Isaac Gym Preview 4、RTX 4090 上验证。示例序列为左手单序列 `0f900@0`。
 
+需要把本项目移交给其他 Codex agent 撰写课程报告时，请先阅读
+[`CODEX_REPORT_HANDOFF.md`](CODEX_REPORT_HANDOFF.md)。
+
 ## 实验公平性规则
 
 Baseline 和所有改进方法必须使用相同训练预算：
