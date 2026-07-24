@@ -1,0 +1,556 @@
+Importing module 'gym_38' (/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.13.1+cu117
+Device count 1
+/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/src/gymtorch
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/torch/utils/cpp_extension.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+Using /root/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+task: 
+    name: ResDexHandLH
+    physics_engine: physx
+    seed: 42
+    env: 
+        numEnvs: 4096
+        dexhand: sharpa
+        retargetSuffix: _v2
+        retargetVariant: v2
+        referenceResidual: False
+        residualScale: 0.35
+        episodeLength: 1200
+        training: True
+        usePIDControl: False
+        rolloutStateInit: False
+        randomStateInit: True
+        dataIndices: ['0f900@0']
+        obsFutureLength: 1
+        rolloutLen: None
+        rolloutBegin: None
+        clipObservations: 5.0
+        clipActions: 1.0
+        furniture: just_one_leg
+        frankaDofNoise: 0.25
+        targetLiftHeight: 0.05
+        distanceReward: 0.1
+        liftReward: 1.0
+        successReward: 1.0
+        aggregateMode: 3
+        tightenMethod: exp_decay
+        tightenFactor: 0.7
+        tightenSteps: 3200
+        actionScale: 1.0
+        useQuatRot: False
+        propDumpInfo: 
+            q_rh: 22
+            q_lh: 22
+            dq_rh: 22
+            dq_lh: 22
+            state_rh: 13
+            state_lh: 13
+            state_manip_obj_rh: 13
+            state_manip_obj_lh: 13
+            joint_state_rh: 429
+            joint_state_lh: 429
+            tip_force_rh: 15
+            tip_force_lh: 15
+            reward: 1
+        actionsMovingAverage: 0.4
+        translationScale: 1.0
+        orientationScale: 0.1
+        bimanual_mode: united
+        improvedReward: 
+            enabled: False
+            actionPenalty: 0.002
+            actionDeltaPenalty: 0.004
+        propObsDim: 79
+        obsKeys: ['q', 'cos_q', 'sin_q', 'base_state']
+        privilegedObsDim: 59
+        privilegedObsKeys: ['dq', 'manip_obj_pos', 'manip_obj_quat', 'manip_obj_vel', 'manip_obj_ang_vel', 'tip_force', 'manip_obj_com', 'manip_obj_weight']
+        enableCameraSensors: False
+        viewerSync: True
+    sim: 
+        dt: 0.0166667
+        substeps: 2
+        up_axis: z
+        use_gpu_pipeline: True
+        gravity: [0.0, 0.0, -9.81]
+        physx: 
+            num_threads: 4
+            solver_type: 1
+            use_gpu: True
+            num_position_iterations: 8
+            num_velocity_iterations: 1
+            contact_offset: 0.005
+            rest_offset: 0.0
+            bounce_threshold_velocity: 0.2
+            max_depenetration_velocity: 1000.0
+            default_buffer_size_multiplier: 5.0
+            max_gpu_contact_pairs: 4194304
+            num_subscenes: 4
+            contact_collection: 1
+    task: 
+        randomize: True
+        randomization_params: 
+            frequency: 32
+            sim_params: 
+                gravity: 
+                    operation: scaling
+                    schedule: linear_decay
+                    schedule_steps: 1920
+                    external_sample: 
+                        type: const_scale
+                        init_value: 0
+            actor_params: 
+                manip_obj: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+                manip_obj_rh: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+                manip_obj_lh: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+rl_train: 
+    params: 
+        seed: 42
+        algo: 
+            name: ppo
+        model: 
+            name: res_lh_my_continuous_a2c_logstd
+        network: 
+            name: res_lh_dict_obs_actor_critic
+            separate: False
+            space: 
+                continuous: 
+                    mu_activation: None
+                    sigma_activation: None
+                    mu_init: 
+                        name: glorot_normal_initializer
+                        gain: 0.01
+                    sigma_init: 
+                        name: const_initializer
+                        val: -1
+                    fixed_sigma: True
+            dict_feature_encoder: 
+                _target_: lib.nn.features.SimpleFeatureFusion
+                extractors: 
+                    privileged: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 59
+                    proprioception: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 79
+                    target: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 500
+                hidden_depth: 3
+                hidden_dim: 512
+                output_dim: 256
+                activation: swish
+                add_input_activation: False
+                add_output_activation: False
+            mlp: 
+                units: [256, 512, 128, 64]
+                activation: elu
+                d2rl: False
+                initializer: 
+                    name: default
+                regularizer: 
+                    name: None
+        load_checkpoint: False
+        load_path: 
+        dexhand: sharpa
+        config: 
+            name: course_sharpa_v2_direct100_s42
+            full_experiment_name: course_sharpa_v2_direct100_s42
+            env_name: rlgpu
+            multi_gpu: False
+            ppo: True
+            mixed_precision: False
+            normalize_input: True
+            normalize_input_excluded_keys: []
+            normalize_value: True
+            use_pid_control: False
+            value_bootstrap: True
+            num_actors: 4096
+            reward_shaper: 
+                scale_value: 1.0
+            normalize_advantage: True
+            gamma: 0.99
+            tau: 0.95
+            learning_rate: 0.0002
+            lr_schedule: warmup
+            warmup_steps: 10
+            schedule_type: standard
+            kl_threshold: 0.008
+            score_to_win: 10000
+            max_epochs: 100
+            early_stop_epochs: 9999999999999
+            save_best_after: 2
+            save_frequency: 100
+            print_stats: True
+            grad_norm: 1.0
+            entropy_coef: 0.0
+            truncate_grads: True
+            e_clip: 0.2
+            horizon_length: 32
+            minibatch_size: 1024
+            mini_epochs: 5
+            critic_coef: 4
+            clip_value: True
+            seq_len: 4
+            bounds_loss_coef: 0.0001
+            use_soft_clamp: True
+            mix_ratio: 0.5
+task_name: ResDexHandLH
+experiment: course_sharpa_v2_direct100_s42
+side: LH
+bimanual_mode: united
+dexhand: sharpa
+retargetSuffix: _v2
+retargetVariant: v2
+referenceResidual: False
+residualScale: 0.35
+num_envs: 4096
+rolloutStateInit: False
+randomStateInit: True
+rolloutLen: None
+rolloutBegin: None
+learning_rate: 0.0002
+actionsMovingAverage: 0.4
+usePIDControl: False
+dataIndices: ['0f900@0']
+seed: 42
+torch_deterministic: False
+max_iterations: 100
+early_stop_epochs: 9999999999999
+physics_engine: physx
+pipeline: gpu
+sim_device: cuda:0
+rl_device: cuda:0
+graphics_device_id[Warning] [carb.gym.plugin] useGpu is set, forcing single scene (0 subscenes)
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+Loading extension module gymtorch...
+/root/autodl-tmp/isaacgym/python/isaacgym/torch_utils.py:135: DeprecationWarning: `np.float` is a deprecated alias for the builtin `float`. To silence this warning, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  def get_axis_params(value, axis_idx, x_value=0., dtype=np.float, n_dims=3):
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/classes/graph.py:23: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/classes/reportviews.py:95: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, Set, Iterable
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/readwrite/graphml.py:346: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  (np.int, "int"), (np.int8, "int"),
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/wandb/util.py:116: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+  sentry_hub = sentry_sdk.Hub(sentry_client)
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:4: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if not hasattr(tensorboard, "__version__") or LooseVersion(
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/maniptrans_envs/lib/envs/tasks/dexhandmanip_sh.py:283: DeprecationWarning: an integer is required (got type isaacgym._bindings.linux-x86_64.gym_38.DofDriveMode).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
+  asset_options.default_dof_drive_mode = gymapi.DOF_MODE_POS
+: 0
+num_threads: 4
+solver_type: 1
+num_subscenes: 4
+test: False
+save_rollouts: False
+save_successful_rollouts_only: True
+num_rollouts_to_save: 20000
+num_rollouts_to_run: 9999999999999
+min_episode_length: 20
+checkpoint: 
+from_ckpt_epoch: False
+sigma: 
+multi_gpu: False
+wandb_activate: False
+wandb_group: 
+wandb_name: course_sharpa_v2_direct100_s42
+wandb_entity: None
+wandb_project: None
+wandb_tags: []
+wandb_logcode_dir: 
+capture_video: False
+n_parallel_recorders: 8
+n_successful_videos_to_record: 50
+display: False
+headless: True
+Setting seed: 42
+Using rl_device: cuda:0
+Using sim_device: cuda:0
+{'name': 'course_sharpa_v2_direct100_s42', 'full_experiment_name': None, 'env_name': 'rlgpu', 'multi_gpu': False, 'ppo': True, 'mixed_precision': False, 'normalize_input': True, 'normalize_input_excluded_keys': [], 'normalize_value': True, 'use_pid_control': False, 'value_bootstrap': True, 'num_actors': 4096, 'reward_shaper': {'scale_value': 1.0}, 'normalize_advantage': True, 'gamma': 0.99, 'tau': 0.95, 'learning_rate': 0.0002, 'lr_schedule': 'warmup', 'warmup_steps': 10, 'schedule_type': 'standard', 'kl_threshold': 0.008, 'score_to_win': 10000, 'max_epochs': 100, 'early_stop_epochs': 9999999999999, 'save_best_after': 2, 'save_frequency': 100, 'print_stats': True, 'grad_norm': 1.0, 'entropy_coef': 0.0, 'truncate_grads': True, 'e_clip': 0.2, 'horizon_length': 32, 'minibatch_size': 1024, 'mini_epochs': 5, 'critic_coef': 4, 'clip_value': True, 'seq_len': 4, 'bounds_loss_coef': 0.0001, 'use_soft_clamp': True, 'mix_ratio': 0.5, 'device': 'cuda:0', 'population_based_training': False, 'pbt_idx': None}
+self.seed = 42
+Started to train
+Exact experiment name requested from command line: course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09
+Num dexhand Bodies: 33
+Num dexhand DOFs: 22
+  0%|          | 0/4096 [00:00<?, ?it/s]  0%|          | 1/4096 [00:00<59:36,  1.14it/s]100%|██████████| 4096/4096 [00:00<00:00, 4454.29it/s]WARNING: seq_len is deprecated, use seq_length instead
+seq_length: 4
+current training device: cuda:0
+build mlp: 256
+RunningMeanStd:  (1,)
+RunningMeanStd:  (59,)
+RunningMeanStd:  (79,)
+RunningMeanStd:  (500,)
+fps step: 17047 fps step and policy inference: 15821 fps total: 7579 epoch: 1/100 frames: 0
+fps step: 23070 fps step and policy inference: 20059 fps total: 8420 epoch: 2/100 frames: 131072
+saving next best rewards:  [112.14]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 22992 fps step and policy inference: 20234 fps total: 8467 epoch: 3/100 frames: 262144
+saving next best rewards:  [115.81]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 23716 fps step and policy inference: 20738 fps total: 8489 epoch: 4/100 frames: 393216
+saving next best rewards:  [118.94]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 23835 fps step and policy inference: 20727 fps total: 8628 epoch: 5/100 frames: 524288
+saving next best rewards:  [123.66]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 24187 fps step and policy inference: 21018 fps total: 8624 epoch: 6/100 frames: 655360
+saving next best rewards:  [135.07]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 24693 fps step and policy inference: 21460 fps total: 8648 epoch: 7/100 frames: 786432
+saving next best rewards:  [136.69]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 24789 fps step and policy inference: 21480 fps total: 8679 epoch: 8/100 frames: 917504
+saving next best rewards:  [150.07]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 25430 fps step and policy inference: 21993 fps total: 8594 epoch: 9/100 frames: 1048576
+saving next best rewards:  [161.49]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 26577 fps step and policy inference: 22881 fps total: 8913 epoch: 10/100 frames: 1179648
+saving next best rewards:  [176.04]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 27397 fps step and policy inference: 23533 fps total: 9017 epoch: 11/100 frames: 1310720
+saving next best rewards:  [188.58]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 27075 fps step and policy inference: 23317 fps total: 9054 epoch: 12/100 frames: 1441792
+saving next best rewards:  [189.83]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 27522 fps step and policy inference: 23594 fps total: 9033 epoch: 13/100 frames: 1572864
+saving next best rewards:  [190.17]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 27528 fps step and policy inference: 23551 fps total: 9245 epoch: 14/100 frames: 1703936
+saving next best rewards:  [228.89]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 28548 fps step and policy inference: 24302 fps total: 9052 epoch: 15/100 frames: 1835008
+saving next best rewards:  [238.54]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 29037 fps step and policy inference: 24708 fps total: 9066 epoch: 16/100 frames: 1966080
+saving next best rewards:  [248.41]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 29196 fps step and policy inference: 24849 fps total: 9147 epoch: 17/100 frames: 2097152
+saving next best rewards:  [273.49]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 29552 fps step and policy inference: 25104 fps total: 9189 epoch: 18/100 frames: 2228224
+saving next best rewards:  [298.13]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 29358 fps step and policy inference: 24997 fps total: 9128 epoch: 19/100 frames: 2359296
+saving next best rewards:  [329.04]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 29308 fps step and policy inference: 24947 fps total: 9034 epoch: 20/100 frames: 2490368
+saving next best rewards:  [332.15]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 30304 fps step and policy inference: 25673 fps total: 9327 epoch: 21/100 frames: 2621440
+saving next best rewards:  [360.13]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 30893 fps step and policy inference: 26081 fps total: 9394 epoch: 22/100 frames: 2752512
+saving next best rewards:  [428.38]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 30733 fps step and policy inference: 25931 fps total: 9327 epoch: 23/100 frames: 2883584
+fps step: 31030 fps step and policy inference: 25996 fps total: 9212 epoch: 24/100 frames: 3014656
+saving next best rewards:  [434.39]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31165 fps step and policy inference: 26251 fps total: 9312 epoch: 25/100 frames: 3145728
+saving next best rewards:  [522.]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 30751 fps step and policy inference: 25993 fps total: 9253 epoch: 26/100 frames: 3276800
+fps step: 30868 fps step and policy inference: 25962 fps total: 9261 epoch: 27/100 frames: 3407872
+saving next best rewards:  [524.97]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31629 fps step and policy inference: 26636 fps total: 9316 epoch: 28/100 frames: 3538944
+saving next best rewards:  [585.4]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31696 fps step and policy inference: 26780 fps total: 9316 epoch: 29/100 frames: 3670016
+saving next best rewards:  [675.35]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 30349 fps step and policy inference: 25778 fps total: 9281 epoch: 30/100 frames: 3801088
+saving next best rewards:  [724.97]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31589 fps step and policy inference: 26578 fps total: 9442 epoch: 31/100 frames: 3932160
+saving next best rewards:  [797.24]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 30511 fps step and policy inference: 25707 fps total: 9343 epoch: 32/100 frames: 4063232
+fps step: 31351 fps step and policy inference: 26027 fps total: 9187 epoch: 33/100 frames: 4194304
+saving next best rewards:  [826.]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31834 fps step and policy inference: 26862 fps total: 9208 epoch: 34/100 frames: 4325376
+saving next best rewards:  [895.54]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31511 fps step and policy inference: 26617 fps total: 9339 epoch: 35/100 frames: 4456448
+saving next best rewards:  [1030.25]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32772 fps step and policy inference: 27545 fps total: 9445 epoch: 36/100 frames: 4587520
+fps step: 32215 fps step and policy inference: 26881 fps total: 9389 epoch: 37/100 frames: 4718592
+fps step: 31579 fps step and policy inference: 26440 fps total: 9447 epoch: 38/100 frames: 4849664
+saving next best rewards:  [1119.6]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32954 fps step and policy inference: 27708 fps total: 9682 epoch: 39/100 frames: 4980736
+fps step: 32688 fps step and policy inference: 27230 fps total: 9523 epoch: 40/100 frames: 5111808
+saving next best rewards:  [1184.67]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31356 fps step and policy inference: 26450 fps total: 9323 epoch: 41/100 frames: 5242880
+saving next best rewards:  [1246.63]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32352 fps step and policy inference: 27090 fps total: 9371 epoch: 42/100 frames: 5373952
+saving next best rewards:  [1338.96]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32486 fps step and policy inference: 27223 fps total: 9474 epoch: 43/100 frames: 5505024
+saving next best rewards:  [1450.24]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32633 fps step and policy inference: 27463 fps total: 9310 epoch: 44/100 frames: 5636096
+saving next best rewards:  [1524.05]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31846 fps step and policy inference: 26786 fps total: 9376 epoch: 45/100 frames: 5767168
+saving next best rewards:  [1645.39]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32562 fps step and policy inference: 27304 fps total: 9403 epoch: 46/100 frames: 5898240
+saving next best rewards:  [1764.64]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 33154 fps step and policy inference: 27801 fps total: 9466 epoch: 47/100 frames: 6029312
+saving next best rewards:  [1789.45]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32708 fps step and policy inference: 27420 fps total: 9391 epoch: 48/100 frames: 6160384
+fps step: 32805 fps step and policy inference: 27289 fps total: 9390 epoch: 49/100 frames: 6291456
+saving next best rewards:  [2128.26]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32502 fps step and policy inference: 27323 fps total: 9428 epoch: 50/100 frames: 6422528
+fps step: 32679 fps step and policy inference: 27249 fps total: 9353 epoch: 51/100 frames: 6553600
+saving next best rewards:  [2137.78]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 33442 fps step and policy inference: 28102 fps total: 9463 epoch: 52/100 frames: 6684672
+fps step: 32545 fps step and policy inference: 27154 fps total: 9342 epoch: 53/100 frames: 6815744
+saving next best rewards:  [2283.2]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32526 fps step and policy inference: 27354 fps total: 9402 epoch: 54/100 frames: 6946816
+saving next best rewards:  [2355.21]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 31960 fps step and policy inference: 26846 fps total: 9380 epoch: 55/100 frames: 7077888
+saving next best rewards:  [2488.87]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 33106 fps step and policy inference: 27710 fps total: 9640 epoch: 56/100 frames: 7208960
+fps step: 32544 fps step and policy inference: 27235 fps total: 9352 epoch: 57/100 frames: 7340032
+saving next best rewards:  [2769.8]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32466 fps step and policy inference: 27250 fps total: 9403 epoch: 58/100 frames: 7471104
+fps step: 31908 fps step and policy inference: 26640 fps total: 9278 epoch: 59/100 frames: 7602176
+fps step: 32246 fps step and policy inference: 26898 fps total: 9346 epoch: 60/100 frames: 7733248
+fps step: 33282 fps step and policy inference: 27670 fps total: 9431 epoch: 61/100 frames: 7864320
+fps step: 33124 fps step and policy inference: 27578 fps total: 9496 epoch: 62/100 frames: 7995392
+fps step: 33233 fps step and policy inference: 27722 fps total: 9359 epoch: 63/100 frames: 8126464
+fps step: 35705 fps step and policy inference: 31753 fps total: 9875 epoch: 64/100 frames: 8257536
+fps step: 32598 fps step and policy inference: 27162 fps total: 9466 epoch: 65/100 frames: 8388608
+fps step: 32541 fps step and policy inference: 27124 fps total: 9543 epoch: 66/100 frames: 8519680
+fps step: 32948 fps step and policy inference: 27393 fps total: 9371 epoch: 67/100 frames: 8650752
+fps step: 33458 fps step and policy inference: 27818 fps total: 9636 epoch: 68/100 frames: 8781824
+fps step: 33356 fps step and policy inference: 27855 fps total: 9537 epoch: 69/100 frames: 8912896
+saving next best rewards:  [2839.84]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32805 fps step and policy inference: 27584 fps total: 9463 epoch: 70/100 frames: 9043968
+fps step: 32101 fps step and policy inference: 26772 fps total: 9296 epoch: 71/100 frames: 9175040
+saving next best rewards:  [3084.83]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32485 fps step and policy inference: 27327 fps total: 9342 epoch: 72/100 frames: 9306112
+fps step: 33633 fps step and policy inference: 27940 fps total: 9442 epoch: 73/100 frames: 9437184
+fps step: 33463 fps step and policy inference: 27787 fps total: 9440 epoch: 74/100 frames: 9568256
+fps step: 33516 fps step and policy inference: 27930 fps total: 9447 epoch: 75/100 frames: 9699328
+saving next best rewards:  [3224.13]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 33008 fps step and policy inference: 27724 fps total: 9621 epoch: 76/100 frames: 9830400
+fps step: 32715 fps step and policy inference: 27320 fps total: 9419 epoch: 77/100 frames: 9961472
+fps step: 32964 fps step and policy inference: 27505 fps total: 9509 epoch: 78/100 frames: 10092544
+fps step: 33467 fps step and policy inference: 27832 fps total: 9556 epoch: 79/100 frames: 10223616
+fps step: 33276 fps step and policy inference: 27660 fps total: 9535 epoch: 80/100 frames: 10354688
+
+/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/maniptrans_envs/lib/envs/tasks/dexhandmanip_sh.py:190: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  self.dexhand_default_dof_pos = torch.tensor(default_pose, device=self.sim_device)
+fps step: 33484 fps step and policy inference: 27714 fps total: 9533 epoch: 81/100 frames: 10485760
+fps step: 32482 fps step and policy inference: 27008 fps total: 9310 epoch: 82/100 frames: 10616832
+fps step: 32716 fps step and policy inference: 27219 fps total: 9479 epoch: 83/100 frames: 10747904
+fps step: 32494 fps step and policy inference: 27003 fps total: 9372 epoch: 84/100 frames: 10878976
+fps step: 33416 fps step and policy inference: 27742 fps total: 9385 epoch: 85/100 frames: 11010048
+fps step: 33299 fps step and policy inference: 27717 fps total: 9426 epoch: 86/100 frames: 11141120
+fps step: 33509 fps step and policy inference: 27787 fps total: 9428 epoch: 87/100 frames: 11272192
+saving next best rewards:  [3299.89]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 33797 fps step and policy inference: 28307 fps total: 9516 epoch: 88/100 frames: 11403264
+fps step: 33154 fps step and policy inference: 27616 fps total: 9397 epoch: 89/100 frames: 11534336
+fps step: 32829 fps step and policy inference: 27367 fps total: 9381 epoch: 90/100 frames: 11665408
+fps step: 33564 fps step and policy inference: 27916 fps total: 9501 epoch: 91/100 frames: 11796480
+fps step: 33600 fps step and policy inference: 27921 fps total: 9490 epoch: 92/100 frames: 11927552
+fps step: 32373 fps step and policy inference: 26987 fps total: 9306 epoch: 93/100 frames: 12058624
+fps step: 31277 fps step and policy inference: 26197 fps total: 9294 epoch: 94/100 frames: 12189696
+saving next best rewards:  [3340.41]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 33714 fps step and policy inference: 28236 fps total: 9571 epoch: 95/100 frames: 12320768
+fps step: 33563 fps step and policy inference: 27879 fps total: 9496 epoch: 96/100 frames: 12451840
+saving next best rewards:  [3471.83]
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/course_sharpa_v2_direct100_s42.pth'
+fps step: 32139 fps step and policy inference: 27067 fps total: 9396 epoch: 97/100 frames: 12582912
+fps step: 33804 fps step and policy inference: 28004 fps total: 9432 epoch: 98/100 frames: 12713984
+fps step: 33906 fps step and policy inference: 28155 fps total: 9489 epoch: 99/100 frames: 12845056
+fps step: 32609 fps step and policy inference: 27192 fps total: 9365 epoch: 100/100 frames: 12976128
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/last_course_sharpa_v2_direct100_s42_ep_100_rew_3268.3518_sr_0.9013405442237854_fr_0.09865918755531311.pth'
+=> saving checkpoint 'runs/course_sharpa_v2_direct100_s42_0f900@0_sharpa_lh__07-24-12-01-09/nn/last_course_sharpa_v2_direct100_s42_ep_100_rew__3268.35_.pth'
+MAX EPOCHS NUM!
+Using VHACD cache directory '/root/.isaacgym/vhacd'
+Found existing convex decomposition for mesh 'data/HO-Tracker/data/test_sample/h1o1/0f900@0/left_urdf/scan.ply'

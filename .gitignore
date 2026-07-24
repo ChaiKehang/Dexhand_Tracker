@@ -210,3 +210,8 @@ core.*
 gpu0.txt
 gpu1.txt
 third_part/tmp_assets/
+
+# Curated, reproducible experiment artifacts. Raw runs, dumps, logs and
+# rollouts remain ignored; only the four selected experiments are versioned.
+!artifacts/
+!artifacts/**

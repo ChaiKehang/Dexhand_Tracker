@@ -63,6 +63,17 @@ class DexHandManipRHEnv(VecTask):
         self.training = self.cfg["env"]["training"]
         self.improved_reward_cfg = self.cfg["env"].get("improvedReward", {})
         self.use_improved_reward = bool(self.improved_reward_cfg.get("enabled", False))
+        self.phase_aware_reward_cfg = self.cfg["env"].get("phaseAwareReward", {})
+        self.use_phase_aware_reward = bool(self.phase_aware_reward_cfg.get("enabled", False))
+        if self.use_phase_aware_reward:
+            assert float(self.phase_aware_reward_cfg["contactWeight"]) >= 0.0
+            assert float(self.phase_aware_reward_cfg["objectHoldWeight"]) >= 0.0
+            assert float(self.phase_aware_reward_cfg["objectRotationHoldWeight"]) >= 0.0
+            assert float(self.phase_aware_reward_cfg["forcePenaltyWeight"]) >= 0.0
+            assert float(self.phase_aware_reward_cfg["referenceDistanceTemperature"]) > 0.0
+            assert float(self.phase_aware_reward_cfg["contactForceTemperature"]) > 0.0
+            assert float(self.phase_aware_reward_cfg["maxContactForce"]) > 0.0
+            assert float(self.phase_aware_reward_cfg["phaseTemperature"]) > 0.0
 
         if not hasattr(self, "dexhand"):
             self.dexhand = DexHandFactory.create_hand(self.cfg["env"]["dexhand"], "right")
@@ -882,6 +893,43 @@ class DexHandManipRHEnv(VecTask):
             self.dexhand.weight_idx,
             self.training,
         )
+        if self.use_phase_aware_reward:
+            old_finger_tip_force_reward = self.reward_dict["reward_finger_tip_force"]
+            (
+                phase_reward_adjustment,
+                contact_consistency_reward,
+                object_hold_reward,
+                object_rotation_hold_reward,
+                force_penalty,
+                grasp_phase,
+                mean_tip_force,
+            ) = compute_phase_aware_contact_reward(
+                target_state["tip_force"],
+                target_state["tips_distance"],
+                self.reward_dict["reward_obj_pos"],
+                self.reward_dict["reward_obj_rot"],
+                old_finger_tip_force_reward,
+                float(self.phase_aware_reward_cfg["contactWeight"]),
+                float(self.phase_aware_reward_cfg["objectHoldWeight"]),
+                float(self.phase_aware_reward_cfg["objectRotationHoldWeight"]),
+                float(self.phase_aware_reward_cfg["forcePenaltyWeight"]),
+                float(self.phase_aware_reward_cfg["referenceContactDistance"]),
+                float(self.phase_aware_reward_cfg["referenceDistanceTemperature"]),
+                float(self.phase_aware_reward_cfg["contactForceThreshold"]),
+                float(self.phase_aware_reward_cfg["contactForceTemperature"]),
+                float(self.phase_aware_reward_cfg["maxContactForce"]),
+                float(self.phase_aware_reward_cfg["minimumReferenceContacts"]),
+                float(self.phase_aware_reward_cfg["phaseTemperature"]),
+            )
+            self.rew_buf[:] = self.rew_buf + phase_reward_adjustment
+            self.reward_dict["reward_original_finger_tip_force"] = old_finger_tip_force_reward
+            self.reward_dict["reward_finger_tip_force"] = contact_consistency_reward
+            self.reward_dict["reward_phase_contact"] = contact_consistency_reward
+            self.reward_dict["reward_phase_object_hold"] = object_hold_reward
+            self.reward_dict["reward_phase_object_rotation_hold"] = object_rotation_hold_reward
+            self.reward_dict["reward_phase_force_penalty"] = -force_penalty
+            self.reward_dict["phase_grasp"] = grasp_phase
+            self.reward_dict["tip_force_mean"] = mean_tip_force
         if self.use_improved_reward:
             action_penalty = float(self.improved_reward_cfg.get("actionPenalty", 0.0))
             action_delta_penalty = float(self.improved_reward_cfg.get("actionDeltaPenalty", 0.0))
@@ -1420,6 +1468,75 @@ def quat_to_angle_axis(q):
     mask_expand = mask.unsqueeze(-1)
     axis = torch.where(mask_expand, axis, default_axis)
     return angle, axis
+
+
+@torch.jit.script
+def compute_phase_aware_contact_reward(
+    tip_force,
+    reference_tip_distance,
+    reward_obj_pos,
+    reward_obj_rot,
+    old_finger_tip_force_reward,
+    contact_weight: float,
+    object_hold_weight: float,
+    object_rotation_hold_weight: float,
+    force_penalty_weight: float,
+    reference_contact_distance: float,
+    reference_distance_temperature: float,
+    contact_force_threshold: float,
+    contact_force_temperature: float,
+    max_contact_force: float,
+    minimum_reference_contacts: float,
+    phase_temperature: float,
+):
+    # type: (Tensor, Tensor, Tensor, Tensor, Tensor, float, float, float, float, float, float, float, float, float, float, float) -> Tuple[Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, Tensor]
+    tip_force_magnitude = torch.norm(tip_force, dim=-1)
+    reference_contact = torch.sigmoid(
+        (reference_contact_distance - reference_tip_distance)
+        / reference_distance_temperature
+    )
+    simulated_contact = torch.sigmoid(
+        (tip_force_magnitude - contact_force_threshold)
+        / contact_force_temperature
+    )
+
+    contact_consistency = 1.0 - torch.mean(
+        torch.abs(simulated_contact - reference_contact), dim=-1
+    )
+    grasp_phase = torch.sigmoid(
+        (torch.sum(reference_contact, dim=-1) - minimum_reference_contacts)
+        / phase_temperature
+    )
+
+    object_hold_reward = object_hold_weight * grasp_phase * reward_obj_pos
+    object_rotation_hold_reward = (
+        object_rotation_hold_weight * grasp_phase * reward_obj_rot
+    )
+    normalized_excess_force = torch.relu(
+        (tip_force_magnitude - max_contact_force) / max_contact_force
+    )
+    force_penalty = force_penalty_weight * torch.mean(
+        normalized_excess_force * normalized_excess_force, dim=-1
+    )
+    weighted_contact_reward = contact_weight * contact_consistency
+
+    # Replace the original monotonic force reward, then add phase-aware terms.
+    reward_adjustment = (
+        -old_finger_tip_force_reward
+        + weighted_contact_reward
+        + object_hold_reward
+        + object_rotation_hold_reward
+        - force_penalty
+    )
+    return (
+        reward_adjustment,
+        weighted_contact_reward,
+        object_hold_reward,
+        object_rotation_hold_reward,
+        force_penalty,
+        grasp_phase,
+        torch.mean(tip_force_magnitude, dim=-1),
+    )
 
 
 @torch.jit.script

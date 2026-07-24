@@ -74,6 +74,22 @@ env:
     actionPenalty: 0.002
     actionDeltaPenalty: 0.004
 
+  # Stage B: phase-aware contact and object-retention reward. Disabled by
+  # default so the original baseline reward remains bit-for-bit unchanged.
+  phaseAwareReward:
+    enabled: false
+    contactWeight: 1.0
+    objectHoldWeight: 4.0
+    objectRotationHoldWeight: 1.0
+    forcePenaltyWeight: 0.5
+    referenceContactDistance: 0.025
+    referenceDistanceTemperature: 0.003
+    contactForceThreshold: 0.5
+    contactForceTemperature: 0.25
+    maxContactForce: 10.0
+    minimumReferenceContacts: 1.5
+    phaseTemperature: 0.25
+
   propObsDim: ${is_both_hands:${eval:'13+${ndof:${...dexhand}}*3'},${...side}}
   obsKeys:
     - q

@@ -1,0 +1,550 @@
+Importing module 'gym_38' (/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.13.1+cu117
+Device count 1
+/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/src/gymtorch
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/torch/utils/cpp_extension.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+Using /root/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+task: 
+    name: ResDexHandLH
+    physics_engine: physx
+    seed: 42
+    env: 
+        numEnvs: 4096
+        dexhand: inspire
+        episodeLength: 1200
+        training: True
+        usePIDControl: False
+        rolloutStateInit: False
+        randomStateInit: True
+        dataIndices: ['0f900@0']
+        obsFutureLength: 1
+        rolloutLen: None
+        rolloutBegin: None
+        clipObservations: 5.0
+        clipActions: 1.0
+        furniture: just_one_leg
+        frankaDofNoise: 0.25
+        targetLiftHeight: 0.05
+        distanceReward: 0.1
+        liftReward: 1.0
+        successReward: 1.0
+        aggregateMode: 3
+        tightenMethod: exp_decay
+        tightenFactor: 0.7
+        tightenSteps: 3200
+        actionScale: 1.0
+        useQuatRot: False
+        propDumpInfo: 
+            q_rh: 12
+            q_lh: 12
+            dq_rh: 12
+            dq_lh: 12
+            state_rh: 13
+            state_lh: 13
+            state_manip_obj_rh: 13
+            state_manip_obj_lh: 13
+            joint_state_rh: 234
+            joint_state_lh: 234
+            tip_force_rh: 15
+            tip_force_lh: 15
+            reward: 1
+        actionsMovingAverage: 0.4
+        translationScale: 1.0
+        orientationScale: 0.1
+        bimanual_mode: united
+        improvedReward: 
+            enabled: False
+            actionPenalty: 0.002
+            actionDeltaPenalty: 0.004
+        propObsDim: 49
+        obsKeys: ['q', 'cos_q', 'sin_q', 'base_state']
+        privilegedObsDim: 49
+        privilegedObsKeys: ['dq', 'manip_obj_pos', 'manip_obj_quat', 'manip_obj_vel', 'manip_obj_ang_vel', 'tip_force', 'manip_obj_com', 'manip_obj_weight']
+        enableCameraSensors: False
+        viewerSync: True
+    sim: 
+        dt: 0.0166667
+        substeps: 2
+        up_axis: z
+        use_gpu_pipeline: True
+        gravity: [0.0, 0.0, -9.81]
+        physx: 
+            num_threads: 4
+            solver_type: 1
+            use_gpu: True
+            num_position_iterations: 8
+            num_velocity_iterations: 1
+            contact_offset: 0.005
+            rest_offset: 0.0
+            bounce_threshold_velocity: 0.2
+            max_depenetration_velocity: 1000.0
+            default_buffer_size_multiplier: 5.0
+            max_gpu_contact_pairs: 4194304
+            num_subscenes: 4
+            contact_collection: 1
+    task: 
+        randomize: True
+        randomization_params: 
+            frequency: 32
+            sim_params: 
+                gravity: 
+                    operation: scaling
+                    schedule: linear_decay
+                    schedule_steps: 1920
+                    external_sample: 
+                        type: const_scale
+                        init_value: 0
+            actor_params: 
+                manip_obj: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+                manip_obj_rh: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+                manip_obj_lh: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+rl_train: 
+    params: 
+        seed: 42
+        algo: 
+            name: ppo
+        model: 
+            name: res_lh_my_continuous_a2c_logstd
+        network: 
+            name: res_lh_dict_obs_actor_critic
+            separate: False
+            space: 
+                continuous: 
+                    mu_activation: None
+                    sigma_activation: None
+                    mu_init: 
+                        name: glorot_normal_initializer
+                        gain: 0.01
+                    sigma_init: 
+                        name: const_initializer
+                        val: -1
+                    fixed_sigma: True
+            dict_feature_encoder: 
+                _target_: lib.nn.features.SimpleFeatureFusion
+                extractors: 
+                    privileged: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 49
+                    proprioception: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 49
+                    target: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 350
+                hidden_depth: 3
+                hidden_dim: 512
+                output_dim: 256
+                activation: swish
+                add_input_activation: False
+                add_output_activation: False
+            mlp: 
+                units: [256, 512, 128, 64]
+                activation: elu
+                d2rl: False
+                initializer: 
+                    name: default
+                regularizer: 
+                    name: None
+        load_checkpoint: False
+        load_path: 
+        dexhand: inspire
+        config: 
+            name: course_inspire_baseline
+            full_experiment_name: course_inspire_baseline
+            env_name: rlgpu
+            multi_gpu: False
+            ppo: True
+            mixed_precision: False
+            normalize_input: True
+            normalize_input_excluded_keys: []
+            normalize_value: True
+            use_pid_control: False
+            value_bootstrap: True
+            num_actors: 4096
+            reward_shaper: 
+                scale_value: 1.0
+            normalize_advantage: True
+            gamma: 0.99
+            tau: 0.95
+            learning_rate: 0.0002
+            lr_schedule: warmup
+            warmup_steps: 10
+            schedule_type: standard
+            kl_threshold: 0.008
+            score_to_win: 10000
+            max_epochs: 100
+            early_stop_epochs: 9999999999999
+            save_best_after: 2
+            save_frequency: 100
+            print_stats: True
+            grad_norm: 1.0
+            entropy_coef: 0.0
+            truncate_grads: True
+            e_clip: 0.2
+            horizon_length: 32
+            minibatch_size: 1024
+            mini_epochs: 5
+            critic_coef: 4
+            clip_value: True
+            seq_len: 4
+            bounds_loss_coef: 0.0001
+            use_soft_clamp: True
+            mix_ratio: 0.5
+task_name: ResDexHandLH
+experiment: course_inspire_baseline
+side: LH
+bimanual_mode: united
+dexhand: inspire
+num_envs: 4096
+rolloutStateInit: False
+randomStateInit: True
+rolloutLen: None
+rolloutBegin: None
+learning_rate: 0.0002
+actionsMovingAverage: 0.4
+usePIDControl: False
+dataIndices: ['0f900@0']
+seed: 42
+torch_deterministic: False
+max_iterations: 100
+early_stop_epochs: 9999999999999
+physics_engine: physx
+pipeline: gpu
+sim_device: cuda:0
+rl_device: cuda:0
+graphics_device_id: 0
+num_threads: 4
+solver_type: 1
+num_subscenes: 4
+test: False
+save_rollouts: False
+save_successful_rollouts_only: True
+num_rollouts_to_save: 20000
+num_rollouts_to_run: 9999999999999
+min_episode_length: 20
+checkpoint: 
+[Warning] [carb.gym.plugin] useGpu is set, forcing single scene (0 subscenes)
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+Loading extension module gymtorch...
+/root/autodl-tmp/isaacgym/python/isaacgym/torch_utils.py:135: DeprecationWarning: `np.float` is a deprecated alias for the builtin `float`. To silence this warning, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  def get_axis_params(value, axis_idx, x_value=0., dtype=np.float, n_dims=3):
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/classes/graph.py:23: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/classes/reportviews.py:95: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, Set, Iterable
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/readwrite/graphml.py:346: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  (np.int, "int"), (np.int8, "int"),
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/wandb/util.py:116: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+  sentry_hub = sentry_sdk.Hub(sentry_client)
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:4: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if not hasattr(tensorboard, "__version__") or LooseVersion(
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/maniptrans_envs/lib/envs/tasks/dexhandmanip_sh.py:274: DeprecationWarning: an integer is required (got type isaacgym._bindings.linux-x86_64.gym_38.DofDriveMode).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
+  asset_options.default_dof_drive_mode = gymapi.DOF_MODE_POS
+from_ckpt_epoch: False
+sigma: 
+multi_gpu: False
+wandb_activate: False
+wandb_group: 
+wandb_name: course_inspire_baseline
+wandb_entity: None
+wandb_project: None
+wandb_tags: []
+wandb_logcode_dir: 
+capture_video: False
+n_parallel_recorders: 8
+n_successful_videos_to_record: 50
+display: False
+headless: True
+Setting seed: 42
+Using rl_device: cuda:0
+Using sim_device: cuda:0
+{'name': 'course_inspire_baseline', 'full_experiment_name': None, 'env_name': 'rlgpu', 'multi_gpu': False, 'ppo': True, 'mixed_precision': False, 'normalize_input': True, 'normalize_input_excluded_keys': [], 'normalize_value': True, 'use_pid_control': False, 'value_bootstrap': True, 'num_actors': 4096, 'reward_shaper': {'scale_value': 1.0}, 'normalize_advantage': True, 'gamma': 0.99, 'tau': 0.95, 'learning_rate': 0.0002, 'lr_schedule': 'warmup', 'warmup_steps': 10, 'schedule_type': 'standard', 'kl_threshold': 0.008, 'score_to_win': 10000, 'max_epochs': 100, 'early_stop_epochs': 9999999999999, 'save_best_after': 2, 'save_frequency': 100, 'print_stats': True, 'grad_norm': 1.0, 'entropy_coef': 0.0, 'truncate_grads': True, 'e_clip': 0.2, 'horizon_length': 32, 'minibatch_size': 1024, 'mini_epochs': 5, 'critic_coef': 4, 'clip_value': True, 'seq_len': 4, 'bounds_loss_coef': 0.0001, 'use_soft_clamp': True, 'mix_ratio': 0.5, 'device': 'cuda:0', 'population_based_training': False, 'pbt_idx': None}
+self.seed = 42
+Started to train
+Exact experiment name requested from command line: course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07
+Num dexhand Bodies: 18
+Num dexhand DOFs: 12
+  0%|          | 0/4096 [00:00<?, ?it/s]  0%|          | 1/4096 [00:01<1:12:51,  1.07s/it]100%|██████████| 4096/4096 [00:01<00:00, 3594.68it/s]WARNING: seq_len is deprecated, use seq_length instead
+seq_length: 4
+current training device: cuda:0
+build mlp: 256
+RunningMeanStd:  (1,)
+RunningMeanStd:  (49,)
+RunningMeanStd:  (49,)
+RunningMeanStd:  (350,)
+fps step: 29333 fps step and policy inference: 26858 fps total: 14433 epoch: 1/100 frames: 0
+fps step: 35791 fps step and policy inference: 29715 fps total: 13644 epoch: 2/100 frames: 131072
+saving next best rewards:  [57.22]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 49482 fps step and policy inference: 41598 fps total: 18377 epoch: 3/100 frames: 262144
+saving next best rewards:  [60.15]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 49296 fps step and policy inference: 41581 fps total: 18672 epoch: 4/100 frames: 393216
+saving next best rewards:  [62.67]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 52296 fps step and policy inference: 44491 fps total: 18478 epoch: 5/100 frames: 524288
+saving next best rewards:  [66.78]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 54551 fps step and policy inference: 45997 fps total: 18845 epoch: 6/100 frames: 655360
+saving next best rewards:  [75.52]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 51875 fps step and policy inference: 43558 fps total: 14385 epoch: 7/100 frames: 786432
+saving next best rewards:  [81.58]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 53394 fps step and policy inference: 43352 fps total: 13459 epoch: 8/100 frames: 917504
+saving next best rewards:  [92.61]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 36850 fps step and policy inference: 30034 fps total: 13210 epoch: 9/100 frames: 1048576
+saving next best rewards:  [104.03]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 44008 fps step and policy inference: 36138 fps total: 14818 epoch: 10/100 frames: 1179648
+saving next best rewards:  [113.77]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 67108 fps step and policy inference: 54208 fps total: 19965 epoch: 11/100 frames: 1310720
+saving next best rewards:  [136.2]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 68595 fps step and policy inference: 53893 fps total: 20298 epoch: 12/100 frames: 1441792
+saving next best rewards:  [155.78]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 69028 fps step and policy inference: 54321 fps total: 20380 epoch: 13/100 frames: 1572864
+saving next best rewards:  [196.23]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 75183 fps step and policy inference: 57498 fps total: 20676 epoch: 14/100 frames: 1703936
+saving next best rewards:  [213.74]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 78229 fps step and policy inference: 60977 fps total: 21334 epoch: 15/100 frames: 1835008
+saving next best rewards:  [267.37]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 64424 fps step and policy inference: 51936 fps total: 14499 epoch: 16/100 frames: 1966080
+saving next best rewards:  [284.58]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 82309 fps step and policy inference: 63315 fps total: 21251 epoch: 17/100 frames: 2097152
+saving next best rewards:  [335.63]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 84307 fps step and policy inference: 64951 fps total: 21493 epoch: 18/100 frames: 2228224
+saving next best rewards:  [370.65]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 87622 fps step and policy inference: 66600 fps total: 21565 epoch: 19/100 frames: 2359296
+saving next best rewards:  [408.91]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 85779 fps step and policy inference: 66067 fps total: 20937 epoch: 20/100 frames: 2490368
+saving next best rewards:  [505.05]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 90237 fps step and policy inference: 69221 fps total: 21888 epoch: 21/100 frames: 2621440
+fps step: 59816 fps step and policy inference: 47679 fps total: 16284 epoch: 22/100 frames: 2752512
+saving next best rewards:  [597.89]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 93991 fps step and policy inference: 72289 fps total: 22214 epoch: 23/100 frames: 2883584
+saving next best rewards:  [629.13]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 85958 fps step and policy inference: 65301 fps total: 21064 epoch: 24/100 frames: 3014656
+saving next best rewards:  [665.62]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 92625 fps step and policy inference: 70624 fps total: 22471 epoch: 25/100 frames: 3145728
+saving next best rewards:  [767.52]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 93442 fps step and policy inference: 71645 fps total: 24655 epoch: 26/100 frames: 3276800
+saving next best rewards:  [812.9]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 97706 fps step and policy inference: 74650 fps total: 22840 epoch: 27/100 frames: 3407872
+saving next best rewards:  [849.6]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 96651 fps step and policy inference: 72084 fps total: 17292 epoch: 28/100 frames: 3538944
+saving next best rewards:  [979.4]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 82811 fps step and policy inference: 64681 fps total: 20715 epoch: 29/100 frames: 3670016
+fps step: 89611 fps step and policy inference: 65854 fps total: 21261 epoch: 30/100 frames: 3801088
+saving next best rewards:  [1106.57]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 96140 fps step and policy inference: 71640 fps total: 22599 epoch: 31/100 frames: 3932160
+saving next best rewards:  [1257.07]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 94433 fps step and policy inference: 72279 fps total: 22652 epoch: 32/100 frames: 4063232
+fps step: 99945 fps step and policy inference: 75960 fps total: 23279 epoch: 33/100 frames: 4194304
+saving next best rewards:  [1362.38]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 102867 fps step and policy inference: 77942 fps total: 23323 epoch: 34/100 frames: 4325376
+saving next best rewards:  [1376.05]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 92209 fps step and policy inference: 67691 fps total: 17040 epoch: 35/100 frames: 4456448
+saving next best rewards:  [1468.7]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 105273 fps step and policy inference: 79005 fps total: 22605 epoch: 36/100 frames: 4587520
+saving next best rewards:  [1556.02]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 111336 fps step and policy inference: 83241 fps total: 22078 epoch: 37/100 frames: 4718592
+saving next best rewards:  [1616.59]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 110766 fps step and policy inference: 83888 fps total: 22846 epoch: 38/100 frames: 4849664
+saving next best rewards:  [1788.27]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 108379 fps step and policy inference: 81662 fps total: 22834 epoch: 39/100 frames: 4980736
+saving next best rewards:  [1880.64]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 105906 fps step and policy inference: 80207 fps total: 22476 epoch: 40/100 frames: 5111808
+fps step: 103977 fps step and policy inference: 78487 fps total: 18431 epoch: 41/100 frames: 5242880
+saving next best rewards:  [1944.71]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 83623 fps step and policy inference: 64983 fps total: 21359 epoch: 42/100 frames: 5373952
+saving next best rewards:  [2029.49]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 108412 fps step and policy inference: 83017 fps total: 23273 epoch: 43/100 frames: 5505024
+saving next best rewards:  [2169.55]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 107807 fps step and policy inference: 83189 fps total: 22859 epoch: 44/100 frames: 5636096
+saving next best rewards:  [2177.39]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 108365 fps step and policy inference: 79627 fps total: 22384 epoch: 45/100 frames: 5767168
+saving next best rewards:  [2320.06]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 108877 fps step and policy inference: 82283 fps total: 23127 epoch: 46/100 frames: 5898240
+fps step: 111602 fps step and policy inference: 83012 fps total: 23477 epoch: 47/100 frames: 6029312
+saving next best rewards:  [2418.22]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 99654 fps step and policy inference: 74335 fps total: 16031 epoch: 48/100 frames: 6160384
+fps step: 100198 fps step and policy inference: 73748 fps total: 22151 epoch: 49/100 frames: 6291456
+saving next best rewards:  [2490.61]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 106005 fps step and policy inference: 79019 fps total: 23130 epoch: 50/100 frames: 6422528
+fps step: 110769 fps step and policy inference: 81273 fps total: 24495 epoch: 51/100 frames: 6553600
+saving next best rewards:  [2521.89]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 111956 fps step and policy inference: 82901 fps total: 24368 epoch: 52/100 frames: 6684672
+saving next best rewards:  [2668.84]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 115033 fps step and policy inference: 86947 fps total: 26431 epoch: 53/100 frames: 6815744
+saving next best rewards:  [2841.66]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 111119 fps step and policy inference: 83364 fps total: 22627 epoch: 54/100 frames: 6946816
+saving next best rewards:  [2957.7]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 90534 fps step and policy inference: 67889 fps total: 16398 epoch: 55/100 frames: 7077888
+fps step: 110490 fps step and policy inference: 82855 fps total: 22587 epoch: 56/100 frames: 7208960
+fps step: 114495 fps step and policy inference: 85199 fps total: 22682 epoch: 57/100 frames: 7340032
+saving next best rewards:  [3127.06]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 111222 fps step and policy inference: 81616 fps total: 22186 epoch: 58/100 frames: 7471104
+fps step: 112321 fps step and policy inference: 83845 fps total: 22748 epoch: 59/100 frames: 7602176
+fps step: 118288 fps step and policy inference: 88895 fps total: 23283 epoch: 60/100 frames: 7733248
+fps step: 114036 fps step and policy inference: 85816 fps total: 18690 epoch: 61/100 frames: 7864320
+fps step: 93808 fps step and policy inference: 69438 fps total: 18958 epoch: 62/100 frames: 7995392
+fps step: 111118 fps step and policy inference: 82463 fps total: 21996 epoch: 63/100 frames: 8126464
+fps step: 118706 fps step and policy inference: 89653 fps total: 22783 epoch: 64/100 frames: 8257536
+fps step: 124407 fps step and policy inference: 94409 fps total: 25448 epoch: 65/100 frames: 8388608
+saving next best rewards:  [3147.72]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 131532 fps step and policy inference: 100970 fps total: 25627 epoch: 66/100 frames: 8519680
+fps step: 129775 fps step and policy inference: 99167 fps total: 24350 epoch: 67/100 frames: 8650752
+fps step: 132312 fps step and policy inference: 100425 fps total: 24309 epoch: 68/100 frames: 8781824
+saving next best rewards:  [3195.86]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 121371 fps step and policy inference: 88788 fps total: 23517 epoch: 69/100 frames: 8912896
+saving next best rewards:  [3408.17]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 130470 fps step and policy inference: 100876 fps total: 25520 epoch: 70/100 frames: 9043968
+fps step: 126057 fps step and policy inference: 94440 fps total: 16780 epoch: 71/100 frames: 9175040
+fps step: 113116 fps step and policy inference: 82674 fps total: 17699 epoch: 72/100 frames: 9306112
+fps step: 123752 fps step and policy inference: 92373 fps total: 27295 epoch: 73/100 frames: 9437184
+fps step: 113178 fps step and policy inference: 82697 fps total: 23344 epoch: 74/100 frames: 9568256
+fps step: 120501 fps step and policy inference: 90962 fps total: 24632 epoch: 75/100 frames: 9699328
+fps step: 131477 fps step and policy inference: 99888 fps total: 28664 epoch: 76/100 frames: 9830400
+fps step: 131859 fps step and policy inference: 100746 fps total: 24943 epoch: 77/100 frames: 9961472
+fps step: 121157 fps step and policy inference: 90688 fps total: 24240 epoch: 78/100 frames: 10092544
+fps step: 114097 fps step and policy inference: 86057 fps total: 17361 epoch: 79/100 frames: 10223616
+saving next best rewards:  [3412.53]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 102582 fps step and policy inference: 77552 fps total: 17410 epoch: 80/100 frames: 10354688
+fps step: 110512 fps step and policy inference: 81291 fps total: 22820 epoch: 81/100 frames: 10485760
+
+/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/maniptrans_envs/lib/envs/tasks/dexhandmanip_sh.py:183: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  self.dexhand_default_dof_pos = torch.tensor(default_pose, device=self.sim_device)
+fps step: 115855 fps step and policy inference: 86946 fps total: 23171 epoch: 82/100 frames: 10616832
+fps step: 115983 fps step and policy inference: 87740 fps total: 23218 epoch: 83/100 frames: 10747904
+fps step: 112198 fps step and policy inference: 82408 fps total: 23522 epoch: 84/100 frames: 10878976
+fps step: 130784 fps step and policy inference: 98558 fps total: 24407 epoch: 85/100 frames: 11010048
+fps step: 135736 fps step and policy inference: 103749 fps total: 24430 epoch: 86/100 frames: 11141120
+fps step: 102762 fps step and policy inference: 74156 fps total: 17446 epoch: 87/100 frames: 11272192
+saving next best rewards:  [3516.84]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 108220 fps step and policy inference: 82994 fps total: 19518 epoch: 88/100 frames: 11403264
+saving next best rewards:  [3663.41]
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/course_inspire_baseline.pth'
+fps step: 112642 fps step and policy inference: 83361 fps total: 24637 epoch: 89/100 frames: 11534336
+fps step: 113131 fps step and policy inference: 82730 fps total: 23206 epoch: 90/100 frames: 11665408
+fps step: 120741 fps step and policy inference: 87402 fps total: 23405 epoch: 91/100 frames: 11796480
+fps step: 126714 fps step and policy inference: 97803 fps total: 23961 epoch: 92/100 frames: 11927552
+fps step: 123915 fps step and policy inference: 95205 fps total: 24477 epoch: 93/100 frames: 12058624
+fps step: 119132 fps step and policy inference: 89127 fps total: 17781 epoch: 94/100 frames: 12189696
+fps step: 102884 fps step and policy inference: 77473 fps total: 17001 epoch: 95/100 frames: 12320768
+fps step: 124561 fps step and policy inference: 94350 fps total: 24073 epoch: 96/100 frames: 12451840
+fps step: 118955 fps step and policy inference: 89912 fps total: 23869 epoch: 97/100 frames: 12582912
+fps step: 113673 fps step and policy inference: 84229 fps total: 22959 epoch: 98/100 frames: 12713984
+fps step: 118860 fps step and policy inference: 89540 fps total: 23010 epoch: 99/100 frames: 12845056
+fps step: 128237 fps step and policy inference: 98169 fps total: 25396 epoch: 100/100 frames: 12976128
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/last_course_inspire_baseline_ep_100_rew_3613.461_sr_0.9528646469116211_fr_0.047135088592767715.pth'
+=> saving checkpoint 'runs/course_inspire_baseline_0f900@0_inspire_lh__07-21-16-12-07/nn/last_course_inspire_baseline_ep_100_rew__3613.46_.pth'
+MAX EPOCHS NUM!
+Using VHACD cache directory '/root/.isaacgym/vhacd'
+Found existing convex decomposition for mesh 'data/HO-Tracker/data/test_sample/h1o1/0f900@0/left_urdf/scan.ply'

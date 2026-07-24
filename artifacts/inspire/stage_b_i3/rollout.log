@@ -1,0 +1,436 @@
+Importing module 'gym_38' (/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.13.1+cu117
+Device count 1
+/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/src/gymtorch
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/torch/utils/cpp_extension.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+Using /root/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+task: 
+    name: ResDexHandLH
+    physics_engine: physx
+    seed: 42
+    env: 
+        numEnvs: 256
+        dexhand: inspire
+        retargetSuffix: 
+        retargetVariant: legacy
+        episodeLength: 1200
+        training: False
+        usePIDControl: False
+        rolloutStateInit: False
+        randomStateInit: False
+        dataIndices: ['0f900@0']
+        obsFutureLength: 1
+        rolloutLen: None
+        rolloutBegin: None
+        clipObservations: 5.0
+        clipActions: 1.0
+        furniture: just_one_leg
+        frankaDofNoise: 0.25
+        targetLiftHeight: 0.05
+        distanceReward: 0.1
+        liftReward: 1.0
+        successReward: 1.0
+        aggregateMode: 3
+        tightenMethod: exp_decay
+        tightenFactor: 0.7
+        tightenSteps: 3200
+        actionScale: 1.0
+        useQuatRot: False
+        propDumpInfo: 
+            q_rh: 12
+            q_lh: 12
+            dq_rh: 12
+            dq_lh: 12
+            state_rh: 13
+            state_lh: 13
+            state_manip_obj_rh: 13
+            state_manip_obj_lh: 13
+            joint_state_rh: 234
+            joint_state_lh: 234
+            tip_force_rh: 15
+            tip_force_lh: 15
+            reward: 1
+        actionsMovingAverage: 0.4
+        translationScale: 1.0
+        orientationScale: 0.1
+        bimanual_mode: united
+        improvedReward: 
+            enabled: False
+            actionPenalty: 0.002
+            actionDeltaPenalty: 0.004
+        phaseAwareReward: 
+            enabled: True
+            contactWeight: 2.0
+            objectHoldWeight: 2.0
+            objectRotationHoldWeight: 0.5
+            forcePenaltyWeight: 0.5
+            referenceContactDistance: 0.025
+            referenceDistanceTemperature: 0.003
+            contactForceThreshold: 0.5
+            contactForceTemperature: 0.25
+            maxContactForce: 10.0
+            minimumReferenceContacts: 1.5
+            phaseTemperature: 0.25
+        propObsDim: 49
+        obsKeys: ['q', 'cos_q', 'sin_q', 'base_state']
+        privilegedObsDim: 49
+        privilegedObsKeys: ['dq', 'manip_obj_pos', 'manip_obj_quat', 'manip_obj_vel', 'manip_obj_ang_vel', 'tip_force', 'manip_obj_com', 'manip_obj_weight']
+        enableCameraSensors: False
+        viewerSync: True
+    sim: 
+        dt: 0.0166667
+        substeps: 2
+        up_axis: z
+        use_gpu_pipeline: True
+        gravity: [0.0, 0.0, -9.81]
+        physx: 
+            num_threads: 4
+            solver_type: 1
+            use_gpu: True
+            num_position_iterations: 8
+            num_velocity_iterations: 1
+            contact_offset: 0.005
+            rest_offset: 0.0
+            bounce_threshold_velocity: 0.2
+            max_depenetration_velocity: 1000.0
+            default_buffer_size_multiplier: 5.0
+            max_gpu_contact_pairs: 4194304
+            num_subscenes: 4
+            contact_collection: 1
+    task: 
+        randomize: False
+        randomization_params: 
+            frequency: 32
+            sim_params: 
+                gravity: 
+                    operation: scaling
+                    schedule: linear_decay
+                    schedule_steps: 1920
+                    external_sample: 
+                        type: const_scale
+                        init_value: 0
+            actor_params: 
+                manip_obj: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+                manip_obj_rh: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+                manip_obj_lh: 
+                    color: True
+                    rigid_shape_properties: 
+                        friction: 
+                            num_buckets: 250
+                            operation: scaling
+                            schedule: linear_decay
+                            schedule_steps: 1920
+                            external_sample: 
+                                type: const_scale
+                                init_value: 3
+                                upper_bound: 6.0
+                                lower_bound: 1.0
+rl_train: 
+    params: 
+        seed: 42
+        algo: 
+            name: ppo
+        model: 
+            name: res_lh_my_continuous_a2c_logstd
+        network: 
+            name: res_lh_dict_obs_actor_critic
+            separate: False
+            space: 
+                continuous: 
+                    mu_activation: None
+                    sigma_activation: None
+                    mu_init: 
+                        name: glorot_normal_initializer
+                        gain: 0.01
+                    sigma_init: 
+                        name: const_initializer
+                        val: -1
+                    fixed_sigma: True
+            dict_feature_encoder: 
+                _target_: lib.nn.features.SimpleFeatureFusion
+                extractors: 
+                    privileged: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 49
+                    proprioception: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 49
+                    target: 
+                        _target_: lib.nn.features.Identity
+                        input_dim: 350
+                hidden_depth: 3
+                hidden_dim: 512
+                output_dim: 256
+                activation: swish
+                add_input_activation: False
+                add_output_activation: False
+            mlp: 
+                units: [256, 512, 128, 64]
+                activation: elu
+                d2rl: False
+                initializer: 
+                    name: default
+                regularizer: 
+                    name: None
+        load_checkpoint: True
+        load_path: /root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/runs/inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_0f900@0_inspire_lh__07-24-18-45-05/nn/last_inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_ep_100_rew_4595.251_sr_0.9929249286651611_fr_0.007074827793985605.pth
+        dexhand: inspire
+        config: 
+            name: inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42
+            full_experiment_name: inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42
+            env_name: rlgpu
+            multi_gpu: False
+            ppo: True
+            mixed_precision: False
+            normalize_input: True
+            normalize_input_excluded_keys: []
+            normalize_value: True
+            use_pid_control: False
+            value_bootstrap: True
+            num_actors: 256
+            reward_shaper: 
+                scale_value: 1.0
+            normalize_advantage: True
+            gamma: 0.99
+            tau: 0.95
+            learning_rate: 0.0005
+            lr_schedule: warmup
+            warmup_steps: 10
+            schedule_type: standard
+            kl_threshold: 0.008
+            score_to_win: 10000
+            max_epochs: 9999999999999
+            early_stop_epochs: 9999999999999
+            save_best_after: 2
+            save_frequency: 100
+            print_stats: True
+            grad_norm: 1.0
+            entropy_coef: 0.0
+            truncate_grads: True
+            e_clip: 0.2
+            horizon_length: 32
+            minibatch_size: 1024
+            mini_epochs: 5
+[Warning] [carb.gym.plugin] useGpu is set, forcing single scene (0 subscenes)
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+Loading extension module gymtorch...
+/root/autodl-tmp/isaacgym/python/isaacgym/torch_utils.py:135: DeprecationWarning: `np.float` is a deprecated alias for the builtin `float`. To silence this warning, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  def get_axis_params(value, axis_idx, x_value=0., dtype=np.float, n_dims=3):
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/classes/graph.py:23: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/classes/reportviews.py:95: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, Set, Iterable
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/networkx/readwrite/graphml.py:346: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  (np.int, "int"), (np.int8, "int"),
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/wandb/util.py:116: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+  sentry_hub = sentry_sdk.Hub(sentry_client)
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:4: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if not hasattr(tensorboard, "__version__") or LooseVersion(
+/root/autodl-tmp/envs/maniptrans/lib/python3.8/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/maniptrans_envs/lib/envs/tasks/dexhandmanip_sh.py:289: DeprecationWarning: an integer is required (got type isaacgym._bindings.linux-x86_64.gym_38.DofDriveMode).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
+  asset_options.default_dof_drive_mode = gymapi.DOF_MODE_POS
+            critic_coef: 4
+            clip_value: True
+            seq_len: 4
+            bounds_loss_coef: 0.0001
+            use_soft_clamp: True
+            mix_ratio: 0.5
+task_name: ResDexHandLH
+experiment: inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42
+side: LH
+bimanual_mode: united
+dexhand: inspire
+retargetSuffix: 
+retargetVariant: legacy
+num_envs: 256
+rolloutStateInit: False
+randomStateInit: False
+rolloutLen: None
+rolloutBegin: None
+learning_rate: 0.0005
+actionsMovingAverage: 0.4
+usePIDControl: False
+dataIndices: ['0f900@0']
+seed: 42
+torch_deterministic: False
+max_iterations: 9999999999999
+early_stop_epochs: 9999999999999
+physics_engine: physx
+pipeline: gpu
+sim_device: cuda:0
+rl_device: cuda:0
+graphics_device_id: 0
+num_threads: 4
+solver_type: 1
+num_subscenes: 4
+test: True
+save_rollouts: True
+save_successful_rollouts_only: False
+num_rollouts_to_save: 512
+num_rollouts_to_run: 8192
+min_episode_length: 20
+checkpoint: /root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/runs/inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_0f900@0_inspire_lh__07-24-18-45-05/nn/last_inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_ep_100_rew_4595.251_sr_0.9929249286651611_fr_0.007074827793985605.pth
+from_ckpt_epoch: False
+sigma: 
+multi_gpu: False
+wandb_activate: False
+wandb_group: 
+wandb_name: inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42
+wandb_entity: None
+wandb_project: None
+wandb_tags: []
+wandb_logcode_dir: 
+capture_video: False
+n_parallel_recorders: 8
+n_successful_videos_to_record: 50
+display: False
+headless: True
+Setting seed: 42
+Using rl_device: cuda:0
+Using sim_device: cuda:0
+{'name': 'inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42', 'full_experiment_name': None, 'env_name': 'rlgpu', 'multi_gpu': False, 'ppo': True, 'mixed_precision': False, 'normalize_input': True, 'normalize_input_excluded_keys': [], 'normalize_value': True, 'use_pid_control': False, 'value_bootstrap': True, 'num_actors': 256, 'reward_shaper': {'scale_value': 1.0}, 'normalize_advantage': True, 'gamma': 0.99, 'tau': 0.95, 'learning_rate': 0.0005, 'lr_schedule': 'warmup', 'warmup_steps': 10, 'schedule_type': 'standard', 'kl_threshold': 0.008, 'score_to_win': 10000, 'max_epochs': 9999999999999, 'early_stop_epochs': 9999999999999, 'save_best_after': 2, 'save_frequency': 100, 'print_stats': True, 'grad_norm': 1.0, 'entropy_coef': 0.0, 'truncate_grads': True, 'e_clip': 0.2, 'horizon_length': 32, 'minibatch_size': 1024, 'mini_epochs': 5, 'critic_coef': 4, 'clip_value': True, 'seq_len': 4, 'bounds_loss_coef': 0.0001, 'use_soft_clamp': True, 'mix_ratio': 0.5, 'device': 'cuda:0', 'population_based_training': False, 'pbt_idx': None}
+self.seed = 42
+Started to play
+[BasePlayer] Creating regular env:  rlgpu
+Num dexhand Bodies: 18
+Num dexhand DOFs: 12
+  0%|          | 0/256 [00:00<?, ?it/s]  0%|          | 1/256 [00:00<03:48,  1.12it/s]100%|██████████| 256/256 [00:00<00:00, 284.87it/s]
+/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/maniptrans_envs/lib/envs/tasks/dexhandmanip_sh.py:196: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  self.dexhand_default_dof_pos = torch.tensor(default_pose, device=self.sim_device)
+{'observation_space': Dict(privileged:Box(-inf, inf, (49,), float32), proprioception:Box(-inf, inf, (49,), float32), target:Box(-inf, inf, (350,), float32)), 'action_space': Box(-1.0, 1.0, (18,), float32), 'agents': 1, 'value_size': 1}
+build mlp: 256
+RunningMeanStd:  (1,)
+RunningMeanStd:  (49,)
+RunningMeanStd:  (49,)
+RunningMeanStd:  (350,)
+=> loading checkpoint '/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/runs/inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_0f900@0_inspire_lh__07-24-18-45-05/nn/last_inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_ep_100_rew_4595.251_sr_0.9929249286651611_fr_0.007074827793985605.pth'
+reward: 4231.35 steps: 422.0
+reward: 4118.62 steps: 423.0
+reward: 4177.07 steps: 424.0
+reward: 4164.46 steps: 425.0
+reward: 4174.73 steps: 426.0
+reward: 4222.35 steps: 427.0
+reward: 8598.17 steps: 827.0
+reward: 26.61 steps: 9.0
+reward: 299.34 steps: 59.0
+reward: 2012.03 steps: 207.0
+reward: 8723.15 steps: 827.0
+reward: 8865.82 steps: 827.0
+reward: 8863.18 steps: 827.0
+reward: 8859.12 steps: 827.0
+reward: 8812.12 steps: 827.0
+reward: 8785.93 steps: 827.0
+reward: 21.59 steps: 9.0
+reward: 17.19 steps: 9.0
+reward: 2090.79 steps: 217.0
+reward: 1381.40 steps: 148.0
+reward: 26.22 steps: 9.0
+reward: 4151.02 steps: 429.0
+reward: 8884.71 steps: 827.0
+reward: 5534.08 steps: 522.7
+reward: 24.75 steps: 9.0
+reward: 278.24 steps: 56.0
+reward: 8798.30 steps: 827.0
+reward: 8876.48 steps: 827.0
+reward: 17.54 steps: 9.0
+reward: 8914.00 steps: 827.0
+reward: 8910.20 steps: 827.0
+reward: 8885.73 steps: 827.0
+reward: 8879.25 steps: 827.0
+reward: 4454.38 steps: 418.0
+reward: 15.55 steps: 9.0
+reward: 8786.06 steps: 827.0
+reward: 8816.98 steps: 827.0
+reward: 6487.66 steps: 627.0
+reward: 8797.99 steps: 827.0
+reward: 17.25 steps: 9.0
+reward: 24.08 steps: 9.0
+reward: 25.04 steps: 9.0
+reward: 17.32 steps: 9.0
+reward: 29.54 steps: 9.0
+reward: 18.05 steps: 9.0
+reward: 8874.58 steps: 827.0
+reward: 7492.52 steps: 701.2
+reward: 4368.48 steps: 413.2
+reward: 26.00 steps: 9.0
+reward: 8643.37 steps: 827.0
+reward: 8904.04 steps: 827.0
+reward: 284.80 steps: 57.0
+reward: 31.93 steps: 9.0
+reward: 8678.47 steps: 827.0
+reward: 37.54 steps: 9.0
+reward: 8906.43 steps: 827.0
+reward: 8884.17 steps: 827.0
+reward: 8618.16 steps: 827.0
+reward: 8792.79 steps: 827.0
+reward: 4440.50 steps: 418.0
+reward: 8911.85 steps: 827.0
+reward: 4221.09 steps: 421.0
+reward: 8871.03 steps: 827.0
+reward: 8774.58 steps: 827.0
+reward: 4472.29 steps: 418.0
+reward: 2977.85 steps: 281.7
+reward: 4440.54 steps: 418.0
+reward: 8934.44 steps: 827.0
+reward: 24.73 steps: 9.0
+reward: 25.55 steps: 9.0
+reward: 4255.23 steps: 433.0
+reward: 20.72 steps: 9.0
+reward: 19.45 steps: 9.0
+reward: 18.95 steps: 9.0
+reward: 8861.51 steps: 827.0
+reward: 8007.76 steps: 746.5
+reward: 6508.40 steps: 610.3
+Using VHACD cache directory '/root/.isaacgym/vhacd'
+Found existing convex decomposition for mesh 'data/HO-Tracker/data/test_sample/h1o1/0f900@0/left_urdf/scan.ply'
+CUDA_VISIBLE_DEVICES=0 /root/autodl-tmp/envs/maniptrans/bin/python main/rl/train.py task=ResDexHand dexhand=inspire side=LH headless=true num_envs=256 test=true rolloutStateInit=false randomStateInit=false dataIndices=[0f900@0] checkpoint=/root/autodl-tmp/PIteam/HO-Tracker-Baseline-Challenge/runs/inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_0f900@0_inspire_lh__07-24-18-45-05/nn/last_inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42_ep_100_rew_4595.251_sr_0.9929249286651611_fr_0.007074827793985605.pth actionsMovingAverage=0.4 experiment=inspire_b_i3_contact_c2_h2_r05_f05_direct100_s42 save_rollouts=true num_rollouts_to_save=512 num_rollouts_to_run=8192 save_successful_rollouts_only=false task.env.improvedReward.enabled=false task.env.phaseAwareReward.enabled=true task.env.phaseAwareReward.contactWeight=2.0 task.env.phaseAwareReward.objectHoldWeight=2.0 task.env.phaseAwareReward.objectRotationHoldWeight=0.5 task.env.phaseAwareReward.forcePenaltyWeight=0.5
+

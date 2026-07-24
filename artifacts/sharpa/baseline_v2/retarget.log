@@ -1,0 +1,39 @@
+Importing module 'gym_38' (/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /root/autodl-tmp/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.13.1+cu117
+Device count 1
+/root/autodl-tmp/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /root/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+Loading extension module gymtorch...
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/autodl-tmp/isaacgym/python/isaacgym/torch_utils.py:135: DeprecationWarning: `np.float` is a deprecated alias for the builtin `float`. To silence this warning, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  def get_axis_params(value, axis_idx, x_value=0., dtype=np.float, n_dims=3):
+main/dataset/mano2dexhand.py:111: DeprecationWarning: an integer is required (got type isaacgym._bindings.linux-x86_64.gym_38.DofDriveMode).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
+  asset_options.default_dof_drive_mode = gymapi.DOF_MODE_POS
+Unknown tag "mujoco" in /robot[@name='left_sharpa_wave']
+main/dataset/mano2dexhand.py:349: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  opt_wrist_pos = torch.tensor(
+main/dataset/mano2dexhand.py:355: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  opt_wrist_rot = torch.tensor(
+main/dataset/mano2dexhand.py:362: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  opt_wrist_pos = torch.tensor(target_wrist_pos, device=self.sim_device, dtype=torch.float32)
+100 total=0.022888 tracking=0.022888 wrist_pos=0.000000 wrist_rot=0.001424
+200 total=0.020338 tracking=0.020338 wrist_pos=0.000000 wrist_rot=0.001424
+300 total=0.020282 tracking=0.020282 wrist_pos=0.000000 wrist_rot=0.001424
+400 total=0.020251 tracking=0.020251 wrist_pos=0.000000 wrist_rot=0.001424
+500 total=0.020236 tracking=0.020236 wrist_pos=0.000000 wrist_rot=0.001424
+600 total=0.020214 tracking=0.020214 wrist_pos=0.000000 wrist_rot=0.001424
+700 total=0.020200 tracking=0.020200 wrist_pos=0.000000 wrist_rot=0.001424
+800 total=0.020191 tracking=0.020191 wrist_pos=0.000000 wrist_rot=0.001424
