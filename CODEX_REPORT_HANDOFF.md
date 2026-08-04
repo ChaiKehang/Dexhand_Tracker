@@ -2,7 +2,9 @@
 
 > 本文件面向后续接手仓库、但无法访问原 AutoDL 会话的 Codex agent。请先完整
 > 阅读本文件，再阅读 `README.md`、`artifacts/MANIFEST.md` 和本文列出的源码。
-> 目标是基于已经完成的工作撰写不超过 4 页的 AAAI 模板课程报告。
+> 最终 AAAI 报告已经生成在 `report/course_project_report.tex` 和
+> `report/course_project_report.pdf`（3 页）。后续 agent 应先复核现有报告，
+> 不要退回早期的单轨迹结论。
 
 ## 0. 给后续 Codex 的直接任务
 
@@ -17,7 +19,13 @@
    （phase-aware contact and object-retention reward）。
 5. 针对两种形态不同的灵巧手分别调整了阶段 B 的四个奖励权重，而不是强迫
    两种手共享一组权重。
-6. 最终完成了 `2 hands × 2 methods` 共四组从零训练和 512-rollout 正式评测。
+6. `0f900@0` 保留四组既有正式实验；其余 9 条左手轨迹各自完成
+   `2 hands × 2 methods`，共新增 36 个从零训练 100-epoch 模型。
+7. 40 个模型均使用自己的轨迹和 epoch-100 checkpoint 做 512-rollout；最终
+   20 个 baseline--Stage B 对照为 `8 win / 10 tie / 2 loss`，未达到预设
+   `15/20` 门槛。
+8. 按预设 fallback，报告详细展示两种手都严格改善的三条轨迹：
+   `0f900@0`、`1c03f@12`、`bbefc@6`。
 
 报告的核心研究问题应写成：
 
@@ -49,22 +57,19 @@
 2. **物理轨迹追踪**：PPO policy 在 Isaac Gym 物理仿真中输出腕部控制和
    手指关节目标，使机械手与物体尽量跟随参考演示并完成整段序列。
 
-### 1.2 本次实验范围
+### 1.2 最终实验范围
 
-正式实验只使用：
+正式实验使用 HO-Tracker `test_sample/h1o1` 的全部 10 条左手轨迹：
 
 ```text
-dataset: HO-Tracker
-split: test_sample
-sequence: h1o1/0f900@0
-side: left
-hands: Inspire LH, Sharpa LH
+07301@1, 0f900@0, 1c03f@12, 2ddc8@2, 39e5e@5,
+81a95@5, ab61c@6, bbefc@6, c1b07@6, ebf46@1
 ```
 
-原始数据应位于：
+原始数据位于：
 
 ```text
-data/HO-Tracker/data/test_sample/h1o1/0f900@0/
+data/HO-Tracker/data/test_sample/h1o1/<trajectory>/
 ```
 
 关键文件包括：
@@ -76,7 +81,11 @@ left_urdf/scan.urdf
 left_urdf/scan.ply
 ```
 
-这是单序列、单随机种子实验。报告中必须明确这一点。
+这是多轨迹、单随机种子实验：每条轨迹单独训练 policy，不是用
+`0f900@0` checkpoint 做跨轨迹零样本评测。9 条新增轨迹的 rollout 使用
+`min_episode_length=1`；按用户要求不重跑的 `0f900@0` 保留原正式配置
+`min_episode_length=20`。每条轨迹内部 baseline/Stage B 条件一致，但报告应
+标明该跨批次协议差异。
 
 ---
 
@@ -958,7 +967,10 @@ residualScale: 0.35
 
 ---
 
-## 10. 建议的 4 页 AAAI 报告结构
+## 10. 已完成的 4 页内 AAAI 报告结构
+
+当前报告位于 `report/course_project_report.tex`，已用 `aaai2026.sty` 编译为
+3 页 PDF。以下内容用于复核或后续修改，不应重新套用早期单轨迹叙述。
 
 ### 标题建议
 
@@ -978,9 +990,11 @@ residualScale: 0.35
 2. 工程基础：完成 Sharpa remapping 和 PPO baseline；
 3. 方法：阶段感知接触、抓取门控、物体保持和过力惩罚；
 4. 实验：Inspire/Sharpa、baseline/Stage B、相同 100-epoch 预算；
-5. 核心结果：Sharpa `89.26% -> 98.83%`，Inspire
-   `96.68% -> 99.02%`；
-6. 限制：单序列、单 seed。
+5. 完整筛选：20 个对照为 `8 win / 10 tie / 2 loss`，未达到 15-win 门槛；
+6. fallback 结果表：只列两种手都改善的 `0f900@0`、`1c03f@12`、
+   `bbefc@6`；
+7. 限制：单 seed、逐轨迹训练、hand-specific 权重，以及按完整筛选结果选择
+   报告子集。
 
 ### 1. Introduction / Background
 
@@ -994,7 +1008,7 @@ residualScale: 0.35
   1. Sharpa V2 MANO remapping；
   2. 阶段感知接触 reward；
   3. hand-specific reward weights；
-  4. 四组公平评测。
+  4. 10 条轨迹、40 个独立模型的公平成对评测。
 
 ### 2. Method
 
@@ -1025,9 +1039,9 @@ excess force -> penalty
 
 ### 3. Experiments
 
-必须写清：
+当前报告已经写清：
 
-- sequence `0f900@0`；
+- 10 条 h1o1 left-hand sequence；
 - left hand；
 - RTX 4090 / Isaac Gym；
 - 4096 parallel environments；
@@ -1035,9 +1049,11 @@ excess force -> penalty
 - from-scratch 100 epochs；
 - epoch-100 checkpoint；
 - 512 rollout；
-- success 和四种误差指标。
+- success 和四种误差指标；
+- 20 个对照的 8/10/2 完整筛选结论；
+- 结果表为何只选择三条双手都改善的轨迹。
 
-主表只放四组最终结果。若篇幅允许，增加：
+主表按 fallback 放 3 条轨迹的 6 个 baseline--Stage B 结果。奖励权重为：
 
 ```text
 Inspire weights: (2, 2, 0.5, 0.5)
@@ -1051,11 +1067,13 @@ Sharpa weights:  (1, 4, 1, 0.5)
 
 结论应包含：
 
-- 阶段感知接触 reward 在不改变 PPO 网络和训练预算的情况下提高成功率；
-- Sharpa 的收益更大，说明高 DOF 手更依赖物体保持与接触稳定性；
+- 阶段感知接触 reward 在不改变 PPO 网络和训练预算的情况下，对部分轨迹
+  提高成功率；
+- 三条双手改善轨迹给出 reward 有效的正向案例，但 8/20 说明它不是稳定的
+  通用替代；
 - 成功率和成功轨迹误差并不总同步改善；
-- 只验证一个序列和一个 seed；
-- 后续需要多序列、多 seed、权重敏感性和接触力统计。
+- 使用 10 条轨迹但只验证一个 seed，且每条轨迹单独训练；
+- 后续需要 trajectory-conditioned policy、多 seed、权重敏感性和接触力统计。
 
 ### References
 
@@ -1082,17 +1100,24 @@ Sharpa weights:  (1, 4, 1, 0.5)
    残差动作。
 9. 不要声称 B2 的 98.8281% 已证明跨任务泛化。
 10. 不要虚构没有保存的 ablation、视频、置信区间或显著性检验。
+11. 不要把新增 9 条轨迹写成 `0f900@0` checkpoint 的零样本评测；它们各自
+    重新训练了四个模型。
+12. 不要说 Stage B 在 10 条轨迹上稳定更好；完整结论是 8 win、10 tie、
+    2 loss。
+13. 不要隐藏结果表的三条轨迹来自“两个手都严格改善”的 fallback 筛选规则。
+14. 不要忽略 `0f900@0` 的 `min_episode_length=20` 与新增轨迹的 `=1` 差异。
 
 ---
 
 ## 12. 后续 Codex 的工作清单
 
-在撰写报告前：
+在复核或修改报告前：
 
 - [ ] 完整阅读本文件。
 - [ ] 阅读 `README.md` 的运行命令。
 - [ ] 阅读 `artifacts/MANIFEST.md`。
-- [ ] 核对四个 `eval.json`。
+- [ ] 运行 `scripts/verify_all_lh_from_scratch.py`，确认 40 组结果审计通过。
+- [ ] 核对 `outputs/all_lh_from_scratch/summary.json` 与 `comparisons.md`。
 - [ ] 核对阶段 B reward 源码和 YAML。
 - [ ] 核对 Sharpa remapping 源码。
 - [ ] 只从权威来源补充文献。
@@ -1103,10 +1128,11 @@ Sharpa weights:  (1, 4, 1, 0.5)
 - [ ] 全文不超过 4 页，包含参考文献。
 - [ ] 给出 MDP。
 - [ ] 给出阶段 B 核心公式。
-- [ ] 给出四组最终结果表。
+- [ ] 给出三条 fallback 轨迹的 6 个成对结果，并说明完整 8/10/2 筛选。
 - [ ] 区分成功率和成功轨迹条件误差。
-- [ ] 明确单序列、单 seed 限制。
+- [ ] 明确多轨迹、单 seed、逐轨迹训练和评测协议差异。
 - [ ] 不加入未验证结果。
 
 如果 Git 仓库中缺少原始 HDF5 rollout，不要重新猜测数值；使用
-`artifacts/MANIFEST.md`、四个 `eval.json` 和相应日志中已经核验的结果。
+`outputs/all_lh_from_scratch/summary.json`、`comparisons.csv`、归档的四个
+`eval.json` 和审计脚本中已经核验的结果。

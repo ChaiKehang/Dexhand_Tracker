@@ -91,7 +91,7 @@ class Mano2Dexhand:
         self.sim_device = args.sim_device if args.use_gpu_pipeline else "cpu"
 
         self.sim = self.gym.create_sim(
-            args.compute_device_id, args.graphics_device_id, args.physics_engine, self.sim_params
+            args.compute_device_id, self.graphics_device_id, args.physics_engine, self.sim_params
         )
 
         plane_params = gymapi.PlaneParams()

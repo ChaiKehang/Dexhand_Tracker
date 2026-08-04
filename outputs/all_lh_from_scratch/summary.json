@@ -1,0 +1,525 @@
+{
+  "complete": true,
+  "independent_training_required": true,
+  "samples": [
+    "07301@1",
+    "0f900@0",
+    "1c03f@12",
+    "2ddc8@2",
+    "39e5e@5",
+    "81a95@5",
+    "ab61c@6",
+    "bbefc@6",
+    "c1b07@6",
+    "ebf46@1"
+  ],
+  "rollouts_per_case_per_trajectory": 512,
+  "per_case": {
+    "inspire_baseline": {
+      "label": "Inspire baseline",
+      "tested_sequences": 10,
+      "successful_rollouts": 2763,
+      "total_rollouts": 5120,
+      "macro_success_rate": 0.5396484375
+    },
+    "inspire_i3": {
+      "label": "Inspire Stage B I3",
+      "tested_sequences": 10,
+      "successful_rollouts": 2583,
+      "total_rollouts": 5120,
+      "macro_success_rate": 0.5044921875
+    },
+    "sharpa_baseline": {
+      "label": "Sharpa V2 baseline",
+      "tested_sequences": 10,
+      "successful_rollouts": 1713,
+      "total_rollouts": 5120,
+      "macro_success_rate": 0.3345703125
+    },
+    "sharpa_b2": {
+      "label": "Sharpa Stage B B2",
+      "tested_sequences": 10,
+      "successful_rollouts": 1720,
+      "total_rollouts": 5120,
+      "macro_success_rate": 0.3359375
+    }
+  },
+  "comparisons": [
+    {
+      "sample": "07301@1",
+      "hand": "inspire",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "07301@1",
+      "hand": "sharpa",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "0f900@0",
+      "hand": "inspire",
+      "baseline_successful": 495,
+      "improved_successful": 507,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.966796875,
+      "improved_success_rate": 0.990234375,
+      "delta": 0.0234375,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.0022164378235248303,
+        "e_r": 8.494817407203444,
+        "e_j": 0.01665232189451203,
+        "e_ft": 0.013377594106802435
+      },
+      "improved_metrics": {
+        "e_t": 0.0022212250424086077,
+        "e_r": 8.8556237982575,
+        "e_j": 0.017105218217776136,
+        "e_ft": 0.01492765922047918
+      }
+    },
+    {
+      "sample": "0f900@0",
+      "hand": "sharpa",
+      "baseline_successful": 457,
+      "improved_successful": 506,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.892578125,
+      "improved_success_rate": 0.98828125,
+      "delta": 0.095703125,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.0033862065942652313,
+        "e_r": 10.247440207708847,
+        "e_j": 0.02155911116667206,
+        "e_ft": 0.014004562524936
+      },
+      "improved_metrics": {
+        "e_t": 0.002862685622754157,
+        "e_r": 8.008742873376537,
+        "e_j": 0.021354736631419582,
+        "e_ft": 0.014380313255437632
+      }
+    },
+    {
+      "sample": "1c03f@12",
+      "hand": "inspire",
+      "baseline_successful": 266,
+      "improved_successful": 506,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.51953125,
+      "improved_success_rate": 0.98828125,
+      "delta": 0.46875,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.0028801699754557944,
+        "e_r": 11.075066193602138,
+        "e_j": 0.02453468613942763,
+        "e_ft": 0.02085003093291158
+      },
+      "improved_metrics": {
+        "e_t": 0.0030638784931221676,
+        "e_r": 8.834208463962842,
+        "e_j": 0.02106967097582671,
+        "e_ft": 0.013361894102259115
+      }
+    },
+    {
+      "sample": "1c03f@12",
+      "hand": "sharpa",
+      "baseline_successful": 0,
+      "improved_successful": 17,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.033203125,
+      "delta": 0.033203125,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": 0.005408964544425116,
+        "e_r": 11.317339167875403,
+        "e_j": 0.025303753640721825,
+        "e_ft": 0.02364469724981224
+      }
+    },
+    {
+      "sample": "2ddc8@2",
+      "hand": "inspire",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "2ddc8@2",
+      "hand": "sharpa",
+      "baseline_successful": 480,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.9375,
+      "improved_success_rate": 0.0,
+      "delta": -0.9375,
+      "outcome": "loss",
+      "baseline_metrics": {
+        "e_t": 0.0030958132459394014,
+        "e_r": 10.577455572287242,
+        "e_j": 0.020359945390373467,
+        "e_ft": 0.01428271460851344
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "39e5e@5",
+      "hand": "inspire",
+      "baseline_successful": 512,
+      "improved_successful": 35,
+      "total_rollouts": 512,
+      "baseline_success_rate": 1.0,
+      "improved_success_rate": 0.068359375,
+      "delta": -0.931640625,
+      "outcome": "loss",
+      "baseline_metrics": {
+        "e_t": 0.0021600051072709903,
+        "e_r": 8.986256884410977,
+        "e_j": 0.017552988152601756,
+        "e_ft": 0.013912984690250596
+      },
+      "improved_metrics": {
+        "e_t": 0.002247894149539726,
+        "e_r": 10.210152789524622,
+        "e_j": 0.020254459391747203,
+        "e_ft": 0.017206281955753053
+      }
+    },
+    {
+      "sample": "39e5e@5",
+      "hand": "sharpa",
+      "baseline_successful": 240,
+      "improved_successful": 306,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.46875,
+      "improved_success_rate": 0.59765625,
+      "delta": 0.12890625,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.0025508801016258078,
+        "e_r": 10.559515500068665,
+        "e_j": 0.021611243222529688,
+        "e_ft": 0.014427062411171695
+      },
+      "improved_metrics": {
+        "e_t": 0.0020115313228992807,
+        "e_r": 9.048140881108303,
+        "e_j": 0.021787282840342693,
+        "e_ft": 0.015453739347411137
+      }
+    },
+    {
+      "sample": "81a95@5",
+      "hand": "inspire",
+      "baseline_successful": 512,
+      "improved_successful": 512,
+      "total_rollouts": 512,
+      "baseline_success_rate": 1.0,
+      "improved_success_rate": 1.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": 0.0030998474549051025,
+        "e_r": 8.766533360816538,
+        "e_j": 0.0210600213977159,
+        "e_ft": 0.009667165564678726
+      },
+      "improved_metrics": {
+        "e_t": 0.003163770781156927,
+        "e_r": 7.110811327584088,
+        "e_j": 0.018919565380201675,
+        "e_ft": 0.010115968960235477
+      }
+    },
+    {
+      "sample": "81a95@5",
+      "hand": "sharpa",
+      "baseline_successful": 104,
+      "improved_successful": 435,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.203125,
+      "improved_success_rate": 0.849609375,
+      "delta": 0.646484375,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.005627432820172264,
+        "e_r": 13.563521476892324,
+        "e_j": 0.02428570778395694,
+        "e_ft": 0.0171941228193016
+      },
+      "improved_metrics": {
+        "e_t": 0.004421817495262829,
+        "e_r": 13.036587548529965,
+        "e_j": 0.030902488105769815,
+        "e_ft": 0.019605786969949458
+      }
+    },
+    {
+      "sample": "ab61c@6",
+      "hand": "inspire",
+      "baseline_successful": 512,
+      "improved_successful": 512,
+      "total_rollouts": 512,
+      "baseline_success_rate": 1.0,
+      "improved_success_rate": 1.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": 0.002651284408329957,
+        "e_r": 9.460249090567231,
+        "e_j": 0.015249327934725443,
+        "e_ft": 0.011623903021245496
+      },
+      "improved_metrics": {
+        "e_t": 0.0022473259230082476,
+        "e_r": 9.402351599186659,
+        "e_j": 0.018521949219575617,
+        "e_ft": 0.01322613859156263
+      }
+    },
+    {
+      "sample": "ab61c@6",
+      "hand": "sharpa",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "bbefc@6",
+      "hand": "inspire",
+      "baseline_successful": 466,
+      "improved_successful": 511,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.91015625,
+      "improved_success_rate": 0.998046875,
+      "delta": 0.087890625,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.0043808233708367075,
+        "e_r": 16.223007414985624,
+        "e_j": 0.026318052539785787,
+        "e_ft": 0.013410321416836951
+      },
+      "improved_metrics": {
+        "e_t": 0.004412193110106976,
+        "e_r": 16.19737155190186,
+        "e_j": 0.02654599711123978,
+        "e_ft": 0.01495932948587867
+      }
+    },
+    {
+      "sample": "bbefc@6",
+      "hand": "sharpa",
+      "baseline_successful": 432,
+      "improved_successful": 456,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.84375,
+      "improved_success_rate": 0.890625,
+      "delta": 0.046875,
+      "outcome": "win",
+      "baseline_metrics": {
+        "e_t": 0.005367227856940763,
+        "e_r": 15.417335982675906,
+        "e_j": 0.028758569685224857,
+        "e_ft": 0.016009212454298028
+      },
+      "improved_metrics": {
+        "e_t": 0.005685928837281831,
+        "e_r": 15.372955924586245,
+        "e_j": 0.024173894888933813,
+        "e_ft": 0.021041382255294082
+      }
+    },
+    {
+      "sample": "c1b07@6",
+      "hand": "inspire",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "c1b07@6",
+      "hand": "sharpa",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "ebf46@1",
+      "hand": "inspire",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    },
+    {
+      "sample": "ebf46@1",
+      "hand": "sharpa",
+      "baseline_successful": 0,
+      "improved_successful": 0,
+      "total_rollouts": 512,
+      "baseline_success_rate": 0.0,
+      "improved_success_rate": 0.0,
+      "delta": 0.0,
+      "outcome": "tie",
+      "baseline_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      },
+      "improved_metrics": {
+        "e_t": null,
+        "e_r": null,
+        "e_j": null,
+        "e_ft": null
+      }
+    }
+  ],
+  "win_tie_loss": {
+    "win": 8,
+    "tie": 10,
+    "loss": 2
+  },
+  "improvement_fraction": 0.4,
+  "threshold": {
+    "required_wins": 15,
+    "total": 20,
+    "met": false
+  },
+  "consistent_improved_samples": [
+    "0f900@0",
+    "1c03f@12",
+    "bbefc@6"
+  ]
+}

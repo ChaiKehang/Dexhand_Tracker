@@ -1,0 +1,10 @@
+# LaTeX build intermediates. Keep the source and compiled PDF in Git.
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz

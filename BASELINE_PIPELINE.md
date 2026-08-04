@@ -2,6 +2,8 @@
 
 以下命令在 AutoDL、Python 3.8、Isaac Gym Preview 4、RTX 4090 上验证。示例序列为左手单序列 `0f900@0`。
 
+本文件保留单轨迹 pipeline 指南；最终 10 条左手轨迹的独立训练结果、审计命令和课程报告入口见 [`README.md`](README.md) 第 6 节。
+
 需要把本项目移交给其他 Codex agent 撰写课程报告时，请先阅读
 [`CODEX_REPORT_HANDOFF.md`](CODEX_REPORT_HANDOFF.md)。
 

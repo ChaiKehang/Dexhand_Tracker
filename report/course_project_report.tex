@@ -1,0 +1,228 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai2026}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\pdfinfo{/TemplateVersion (2026.1)}
+\setcounter{secnumdepth}{0}
+
+\title{Phase-Aware Contact Rewards for Dexterous Hand Trajectory Tracking}
+\author{Kehang Chai}
+\affiliations{Shanghai Jiao Tong University}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Transferring a human hand--object trajectory to a robot hand is difficult
+because a kinematically plausible reference does not specify how contact
+should be established and maintained under dynamics.  This project studies
+trajectory tracking with Proximal Policy Optimization (PPO) in Isaac Gym for
+two embodiments: a 12-DoF Inspire hand and a 22-DoF Sharpa hand.  We replace a
+baseline reward that monotonically favors fingertip force with a phase-aware
+term that matches simulated contact to reference proximity, reinforces object
+pose only during grasp phases, and penalizes excessive force.  We independently
+train baseline and modified policies for each hand on ten left-hand sequences,
+using 100 PPO epochs and 512 fixed-initialization rollouts per policy.  The
+modified reward wins 8 of 20 paired comparisons, ties 10, and loses 2, below a
+predeclared 15-win reporting threshold.  Following the corresponding fallback
+rule, we analyze the three sequences on which both hands improve.  Their gains
+range from 2.34--46.88 percentage points for Inspire and 3.32--9.57 points for
+Sharpa.  These selected results show when phase-aware shaping helps, while the
+full screening outcome rules out a claim of uniform improvement.
+\end{abstract}
+
+\begin{links}
+    \link{Code and videos}{https://github.com/ChaiKehang/Dexhand_Tracker}
+\end{links}
+
+\section{Introduction}
+Human demonstrations are an attractive source of dexterous manipulation data,
+but human and robot hands differ in geometry, joint limits, and actuation.
+Kinematic retargeting can align keypoints~\cite{handa2020dexpilot}, yet the
+retargeted motion may still be dynamically infeasible: a small contact error
+can cause slip, penetration, or object loss.  Reinforcement learning (RL) can
+adapt such references through interaction, as demonstrated by large-scale
+dexterous manipulation systems~\cite{andrychowicz2020learning} and by
+ManipTrans~\cite{li2025maniptrans}.
+
+This project asks a narrow RL question: \emph{can reference-conditioned
+contact reward shaping improve the reliability of a PPO trajectory tracker
+without changing its observation, action, or network?}  The baseline contains
+pose, velocity, power, and fingertip-force rewards.  Its force term,
+$\exp[-1/(\sum_i\|f_i\|+\epsilon)]$, increases with aggregate force regardless
+of whether the reference motion expects contact.  This can reward premature or
+unnecessarily strong contact.
+
+We introduce a phase-aware replacement that (1) infers soft intended contacts
+from reference fingertip distances, (2) matches them to soft force-based
+contacts, (3) strengthens object retention only when the reference indicates a
+grasp, and (4) penalizes forces above 10\,N.  The same formulation is applied
+to Inspire and Sharpa, with hand-specific weights.  The comparison isolates
+reward design: within every trajectory and hand, both policies are trained
+from scratch using the same PPO budget and simulation settings.
+
+\section{Problem Formulation}
+We formulate tracking as a finite-horizon Markov decision process
+$\mathcal{M}=(\mathcal{S},\mathcal{A},P,r,\gamma)$.  At step $t$, the simulator
+state includes hand joint position and velocity, wrist pose and velocity,
+object pose and velocity, rigid-body states, and contact forces.  The policy
+receives three feature groups: proprioception, privileged physical state, and
+the next reference target.  Inspire uses dimensions $49+49+350$, while Sharpa
+uses $79+59+500$; the target includes a 128-dimensional basis-point object
+descriptor and reference wrist, joint, object, velocity, and distance
+features.
+
+The action is
+\begin{equation}
+ a_t=[F_t\in\mathbb{R}^3,\;\tau_t\in\mathbb{R}^3,\;
+ q_t^{\mathrm{cmd}}\in\mathbb{R}^{n_q}],
+\end{equation}
+where $n_q=12$ for Inspire and $22$ for Sharpa, giving 18- and 28-dimensional
+actions.  Joint outputs are scaled to URDF limits; wrist outputs are converted
+to forces and torques.  Commands use an exponential moving average of 0.4.
+The transition $P$ is simulated at 60\,Hz with two PhysX substeps in Isaac
+Gym~\cite{makoviychuk2021isaacgym}.  An episode succeeds by reaching the end
+of the reference without violating pose-error thresholds.  During evaluation,
+failure occurs after the eighth step if object translation exceeds 3\,cm,
+object rotation exceeds $30^\circ$, or specified hand-joint errors exceed
+6--8\,cm.
+
+\section{Method}
+\subsection{Retargeting and PPO Baseline}
+For each embodiment, human MANO wrist and joint trajectories are mapped to
+robot configurations by differentiable forward-kinematics fitting.  Inspire
+optimizes 12 joints.  Sharpa uses a safe 22-DoF mapping that projects every
+iterate into its own URDF joint limits and locks the wrist to the demonstrated
+wrist trajectory.  Retargeting uses at most 7000 Adam iterations per sequence.
+
+PPO~\cite{schulman2017ppo} optimizes the clipped surrogate
+\begin{equation}
+ L^{\mathrm{clip}}=\mathbb{E}_t\!\left[
+ \min\!\left(\rho_t\hat A_t,
+ \operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t\right)\right],
+\end{equation}
+where $\rho_t=\pi_\theta(a_t|o_t)/\pi_{\theta_{\mathrm{old}}}(a_t|o_t)$.
+We use $\epsilon=0.2$, $\gamma=0.99$, GAE $\lambda=0.95$, five mini-epochs,
+and zero entropy coefficient.  Dictionary features are fused by a three-layer
+512-unit encoder and passed to a shared actor--critic MLP.  The Gaussian actor
+uses a learned, state-independent log standard deviation.  The baseline reward
+is a fixed weighted sum of exponentials of wrist, finger-joint, object-pose,
+velocity, power, and fingertip-force errors.
+
+\subsection{Phase-Aware Contact Reward}
+For fingertip $i$, let $d_i^*$ be its reference distance to the object and
+$f_i$ its simulated contact force.  Soft reference and simulated contacts are
+\begin{align}
+ c_i^*&=\sigma((d_0-d_i^*)/T_d), &
+ \hat c_i&=\sigma((\|f_i\|-f_0)/T_f),\\
+ r_c&=1-\frac{1}{K}\sum_i|\hat c_i-c_i^*|, &
+ g&=\sigma((\sum_i c_i^*-m)/T_g),
+\end{align}
+where $g$ is a soft grasp-phase indicator.  With object rewards
+$r_p=\exp(-80\|p-p^*\|)$ and
+$r_R=\exp(-3|\Delta\theta|)$, excessive force is
+\begin{equation}
+ r_f=\frac{1}{K}\sum_i
+ \left[\max\left(0,\frac{\|f_i\|-f_{\max}}{f_{\max}}\right)\right]^2.
+\end{equation}
+The old monotonic force term $r_{\mathrm{oldF}}$ is replaced by
+\begin{equation}
+ r_B=r_{\mathrm{base}}-r_{\mathrm{oldF}}+w_c r_c
+ +w_p g r_p+w_R g r_R-w_f r_f. \label{eq:stageb}
+\end{equation}
+We set $d_0=0.025$\,m, $T_d=0.003$\,m, $f_0=0.5$\,N,
+$T_f=0.25$\,N, $f_{\max}=10$\,N, $m=1.5$, and $T_g=0.25$.
+The Inspire I3 weights are $(w_c,w_p,w_R,w_f)=(2,2,0.5,0.5)$; the Sharpa B2
+weights are $(1,4,1,0.5)$.  Thus the higher-DoF Sharpa hand places more weight
+on retaining the object after contact is established.
+
+\section{Experiments}
+\subsection{Setup and Metrics}
+Experiments use all ten available h1o1 left-hand test sequences.  For every
+sequence, a baseline and Stage B policy for each hand are independently
+initialized and trained for 100 PPO epochs with 4096 parallel environments,
+learning rate $2\times10^{-4}$, action smoothing 0.4, and seed 42.  This gives
+40 policies and 20 paired comparisons.  Training uses randomized temporal
+initialization; evaluation starts from the fixed first frame.  Each epoch-100
+checkpoint is evaluated for 512 rollouts, with short failures retained for the
+nine newly processed sequences.  The previously completed \texttt{0f900@0}
+run retains its original minimum-length filter; baseline and Stage B still use
+identical evaluation settings within every comparison.
+
+We report success rate and four fidelity metrics averaged over successful
+rollouts: object translation error $e_t$, object rotation error $e_r$, mean
+hand-joint position error $e_j$, and fingertip position error $e_{ft}$.  This
+separation matters: a method may finish more often while slightly changing the
+conditional tracking error of successful trials.
+
+\begin{table}[t]
+\centering
+\caption{Selected sequences on which Stage B improves both hands.  Each cell
+uses 512 rollouts; $\Delta$ is in percentage points.}
+\label{tab:results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrr}
+\hline
+Sequence & Hand & Baseline & Stage B & $\Delta$\\
+\hline
+\texttt{0f900@0} & Inspire & 495 (96.68\%) & \textbf{507 (99.02\%)} & +2.34\\
+ & Sharpa & 457 (89.26\%) & \textbf{506 (98.83\%)} & +9.57\\
+\texttt{1c03f@12} & Inspire & 266 (51.95\%) & \textbf{506 (98.83\%)} & +46.88\\
+ & Sharpa & 0 (0.00\%) & \textbf{17 (3.32\%)} & +3.32\\
+\texttt{bbefc@6} & Inspire & 466 (91.02\%) & \textbf{511 (99.80\%)} & +8.79\\
+ & Sharpa & 432 (84.38\%) & \textbf{456 (89.06\%)} & +4.69\\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsection{Results and Discussion}
+The predeclared primary screen required at least 15 wins among 20 hand--sequence
+comparisons.  Stage B instead produced 8 wins, 10 ties, and 2 losses.  The
+threshold was therefore not met, and Table~\ref{tab:results} follows the
+fallback rule of showing only sequences where both embodiments improve.  This
+selection is diagnostic rather than an estimate of average generalization.
+
+On \texttt{0f900@0}, I3 adds 12 Inspire successes and B2 adds 49 Sharpa
+successes.  Sharpa also reduces object translation error from 0.339 to
+0.286\,cm and rotation error from $10.247^\circ$ to $8.009^\circ$; Inspire's
+rotation, joint, and fingertip errors slightly increase despite its higher
+completion rate.  On \texttt{1c03f@12}, Inspire exhibits the largest gain,
+from 51.95\% to 98.83\%, while its rotation, joint, and fingertip errors also
+decrease.  Sharpa improves from zero to 3.32\%, which is a strict win but still
+poor in absolute terms.  On \texttt{bbefc@6}, gains are moderate for both
+hands: 8.79 points for Inspire and 4.69 for Sharpa.  Fidelity again does not
+uniformly improve; for example, Sharpa joint error decreases while fingertip
+error increases.
+
+These cases support the mechanism in Equation~\ref{eq:stageb}: intended-contact
+matching and grasp-gated retention can rescue otherwise brittle tracking.
+However, one fixed seed, hand-specific reward weights, sequence-wise policy
+training, and selection after a ten-sequence screen limit the conclusion.
+Future work should learn phase or reward weights from state, train one
+trajectory-conditioned policy, and report multiple seeds on a held-out set.
+
+\section{Conclusion}
+This project formulated human-to-dexterous-hand tracking as an MDP and studied
+a reward-only modification to PPO.  Phase-aware contact matching, grasp-gated
+object retention, and excessive-force regularization improved both embodiments
+on three selected sequences, including a 46.88-point Inspire gain and a
+9.57-point Sharpa gain.  Observations, actions, architecture, and training
+budget were fixed, isolating reward shaping within each comparison.  The full
+screen reached only 8 wins in 20 comparisons, so the evidence supports a useful
+but trajectory-dependent reward rather than a universal replacement for the
+baseline.
+
+\bibliography{references}
+\end{document}

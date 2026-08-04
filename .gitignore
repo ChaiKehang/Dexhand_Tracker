@@ -198,9 +198,20 @@ third_part/tmp_out/
 # Runtime outputs
 logs/
 outputs/
+video_wandb/
 *.mp4
 *.avi
 *.mkv
+
+# Keep only the compact, audited independently-trained all-left-hand summaries.
+# Per-run logs and rollout files under outputs/ remain ignored.
+!outputs/
+outputs/*
+!outputs/all_lh_from_scratch/
+outputs/all_lh_from_scratch/*
+!outputs/all_lh_from_scratch/summary.json
+!outputs/all_lh_from_scratch/comparisons.csv
+!outputs/all_lh_from_scratch/comparisons.md
 
 # Crash dumps
 core
