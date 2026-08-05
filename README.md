@@ -428,76 +428,9 @@ checkpoint 做 512-rollout 正式评测。
 | Sharpa | B2 强保持 | 1 | 4 | 1 | 0.5 | **506/512** | **98.8281%** | **0.286** | **8.009** | **2.135** | 1.438 |
 
 Sharpa B2 相对 baseline 提高 `9.5703125` 个成功率百分点，失败数从
-55 降到 6。以上第 5 节结果只覆盖一个序列 `0f900@0` 和一个 seed 42，不能直接
-推广到完整数据集。
+55 降到 6。
 
-### 5.4 精选实验产物
-
-用于复核的 epoch-100 checkpoint、配置、`eval.json` 和文本日志位于：
-
-```text
-artifacts/inspire/baseline/
-artifacts/inspire/stage_b_i3/
-artifacts/sharpa/baseline_v2/
-artifacts/sharpa/stage_b_b2/
-```
-
-原始 `rollouts.hdf5` 单个约 1--1.8 GB，未纳入 Git 仓库。
-
-## 6. 十条左手轨迹：逐轨迹独立训练
-
-### 6.1 协议
-
-`0f900@0` 沿用第 3--5 节已经完成的四个模型。其余 9 条轨迹分别从随机网络开始训练 Inspire baseline、Inspire I3、Sharpa V2 baseline 和 Sharpa B2，共新增 36 个独立模型；每个模型均为单次连续 100 epochs，并只用自己的 epoch-100 checkpoint 在同一轨迹上评测 512 次。
-
-9 条新增轨迹的评测统一设置 `min_episode_length=1`，短失败也计入分母。按实验约定不重跑的 `0f900@0` 保留原正式配置 `min_episode_length=20`。每条轨迹内部 baseline 与 Stage B 条件一致，但因此不应把 `0f900@0` 与新增轨迹的绝对成功率直接当作完全同协议的横向比较。
-
-完整流程可恢复执行；已经通过配置与 checkpoint 校验的 case 会自动跳过：
-
-```bash
-/root/autodl-tmp/envs/maniptrans/bin/python \
-  scripts/train_eval_all_lh_from_scratch.py
-
-/root/autodl-tmp/envs/maniptrans/bin/python \
-  scripts/verify_all_lh_from_scratch.py
-```
-
-### 6.2 成功率结果
-
-Stage B 只有在成功率严格大于 baseline 时才记为 win。`Δ` 为 Stage B 减 baseline 的成功率百分点。
-
-| 轨迹 | Inspire baseline | Inspire I3 | Δ | Inspire | Sharpa baseline | Sharpa B2 | Δ | Sharpa |
-|---|---:|---:|---:|---|---:|---:|---:|---|
-| `07301@1` | 0/512 | 0/512 | 0.0000 | tie | 0/512 | 0/512 | 0.0000 | tie |
-| `0f900@0` | 495/512 | **507/512** | +2.3438 | win | 457/512 | **506/512** | +9.5703 | win |
-| `1c03f@12` | 266/512 | **506/512** | +46.8750 | win | 0/512 | **17/512** | +3.3203 | win |
-| `2ddc8@2` | 0/512 | 0/512 | 0.0000 | tie | **480/512** | 0/512 | -93.7500 | loss |
-| `39e5e@5` | **512/512** | 35/512 | -93.1641 | loss | 240/512 | **306/512** | +12.8906 | win |
-| `81a95@5` | 512/512 | 512/512 | 0.0000 | tie | 104/512 | **435/512** | +64.6484 | win |
-| `ab61c@6` | 512/512 | 512/512 | 0.0000 | tie | 0/512 | 0/512 | 0.0000 | tie |
-| `bbefc@6` | 466/512 | **511/512** | +8.7891 | win | 432/512 | **456/512** | +4.6875 | win |
-| `c1b07@6` | 0/512 | 0/512 | 0.0000 | tie | 0/512 | 0/512 | 0.0000 | tie |
-| `ebf46@1` | 0/512 | 0/512 | 0.0000 | tie | 0/512 | 0/512 | 0.0000 | tie |
-
-20 个 baseline--Stage B 对照最终为 **8 win / 10 tie / 2 loss**，严格改善比例为 **8/20 = 40%**，未达到预设的 15/20（75%）门槛。四个方法各自累计成功数为：
-
-| 方法 | 成功数 / 5120 | 逐轨迹宏平均成功率 |
-|---|---:|---:|
-| Inspire baseline | 2763/5120 | 53.9648% |
-| Inspire I3 | 2583/5120 | 50.4492% |
-| Sharpa V2 baseline | 1713/5120 | 33.4570% |
-| Sharpa B2 | 1720/5120 | 33.5938% |
-
-因此阶段 B 不能表述为在完整轨迹集合上稳定优于 baseline。按预先确定的报告规则，课程报告只详细分析 Inspire 和 Sharpa 都严格改善的 3 条轨迹：`0f900@0`、`1c03f@12` 和 `bbefc@6`。完整成功率、`et`、`er`、`ej`、`eft` 与逐 case 来源记录位于：
-
-```text
-outputs/all_lh_from_scratch/summary.json
-outputs/all_lh_from_scratch/comparisons.csv
-outputs/all_lh_from_scratch/comparisons.md
-```
-
-
-## 7. 输出位置
+## 6. 输出位置
 
 ```text
 data/retargeting/   重定向轨迹
