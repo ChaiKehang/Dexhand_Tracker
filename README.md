@@ -1,5 +1,7 @@
 # Inspire / Sharpa PPO Baseline
 
+本项目基于 Dexterous HO Tracker 2025 挑战赛的官方 [HO-Tracker-Baseline](https://github.com/KailinLi/HO-Tracker-Baseline)，沿用 [ManipTrans](https://github.com/ManipTrans/ManipTrans) 的轨迹跟踪框架，在 Isaac Gym Preview 4 中开展 Inspire 和 Sharpa 灵巧手的 PPO 训练与奖励设计实验。
+
 以下命令在 AutoDL、Python 3.8、Isaac Gym Preview 4、RTX 4090 上验证。第 3--5 节以左手序列 `0f900@0` 为单条命令示例，第 6 节记录 10 条左手轨迹的独立训练与评测。
 
 需要把本项目移交给其他 Codex agent 撰写课程报告时，请先阅读
